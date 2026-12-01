@@ -162,6 +162,23 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
               </div>
             </section>
 
+            {destination.slug === "katpana-desert-skardu" ? (
+              <section className="mt-12" aria-labelledby="katpana-visit-planning">
+                <h2 id="katpana-visit-planning" className="font-display text-4xl font-bold leading-tight text-skardu-snow">Plan your Katpana Desert visit</h2>
+                <div className="mt-4 space-y-4 text-lg leading-9 text-skardu-ash">
+                  <p>Katpana is near Skardu Airport and can be reached from Skardu by road. Confirm the pickup point and current access with your driver before setting out.</p>
+                  <p>The Gilgit-Baltistan Tourism Department recommends May to October for a visit. Winter can bring snow to the dunes, but snowfall and road conditions vary; check locally before travelling.</p>
+                  <p>For dune and mountain photographs, consider sunrise or sunset and allow time for changing light. Take warm layers, protect your camera from sand, and ask permission before photographing people.</p>
+                  <p>For a private trip, share your dates, group size and preferred stops, then confirm the vehicle, pickup, entry fees and any hotel or meal inclusions in writing.</p>
+                </div>
+                <div className="mt-6 flex flex-col items-start gap-3 font-bold text-skardu-gold">
+                  <Link href="/tours/katpana-desert-skardu-highlights-tour/" className="underline underline-offset-4">Katpana Desert and Skardu Highlights Tour</Link>
+                  <Link href="/skardu-travel-guide/" className="underline underline-offset-4">Skardu travel guide</Link>
+                  <a href="https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/katpana-desert" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Gilgit-Baltistan Tourism Department: Katpana Desert</a>
+                </div>
+              </section>
+            ) : null}
+
             <section className="mt-12">
               <h2 className="font-display text-4xl font-bold leading-tight text-skardu-snow">Ideal for</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">

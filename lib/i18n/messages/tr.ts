@@ -42,7 +42,7 @@ export const tr: Messages = {
   approachAction: "Katpana Desert Tour'u tanıyın",
   guideEyebrow: "BİRAZ BİLGİ, UZUN BİR YOLDA ÇOK ŞEY DEĞİŞTİRİR",
   guideTitle: "Merakla gelin. Hazırlıklı gezin.",
-  guideText: "Yola çıkmadan önce mevsimleri, dağ yollarını ve günlük yaşamın ayrıntılarını öğrenin. Ayrıntılı destinasyon rehberlerimiz şu anda İngilizce olarak sunulmaktadır.",
+  guideText: "Yola çıkmadan önce mevsimleri, dağ yollarını ve günlük yaşamın ayrıntılarını öğrenin.",
   guideLinks: ["Skardu'ya ne zaman gidilir?", "İlk Pakistan seyahatinizi planlama", "Karakurum'da trekking"],
   faqTitle: "Güzel yolculuklar, doğru sorularla başlar.",
   faqs: [
@@ -58,7 +58,7 @@ export const tr: Messages = {
   },
   footerText: "Skardu, Baltistan ve Kuzey Pakistan boyunca özenle planlanmış yolculuklar.",
   footerExplore: "Keşfedin", footerPlan: "Seyahat bilgileri", footerContact: "Konuşalım",
-  footerLinks: ["Tüm turlar", "Tüm destinasyonlar", "Gezi rehberleri (İngilizce)", "Hakkımızda", "İletişim", "Seyahat güvenliği", "Sorumlu seyahat", "Rezervasyon koşulları", "Gizlilik", "Görsel kaynakları"],
+  footerLinks: ["Tüm turlar", "Tüm destinasyonlar", "Gezi rehberleri", "Hakkımızda", "İletişim", "Seyahat güvenliği", "Sorumlu seyahat", "Rezervasyon koşulları", "Gizlilik", "Görsel kaynakları"],
   footerLocation: "Skardu · Gilgit-Baltistan · Pakistan",
   footerCopyright: "Katpana Desert Tour. Tüm hakları saklıdır.",
   englishContent: "Ayrıntılı rehberler İngilizcedir",

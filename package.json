@@ -25,7 +25,7 @@
     "i18n:extract": "node scripts/generate-localized-registry.cjs && node scripts/collect-inner-translations.cjs",
     "i18n:translate": "node scripts/translate-inner-content.cjs",
     "i18n:translate:gemini": "node scripts/translate-pages-gemini.cjs",
-    "i18n:test": "node --test scripts/inner-localization.test.cjs scripts/translation-coverage.test.cjs",
+    "i18n:test": "node --test scripts/inner-localization.test.cjs scripts/translation-coverage.test.cjs scripts/localized-metadata.test.cjs",
     "social:configure": "node scripts/configure-social-publishing.cjs",
     "social:instagram": "node scripts/configure-social-publishing.cjs --instagram"
   },

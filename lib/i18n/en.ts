@@ -40,7 +40,7 @@ export const en = {
   approachAction: "Meet Katpana Desert Tour",
   guideEyebrow: "A LITTLE KNOWLEDGE GOES A LONG WAY",
   guideTitle: "Arrive curious. Travel prepared.",
-  guideText: "Understand the seasons, mountain roads and day-to-day details before you set off. Our detailed destination guides are currently available in English.",
+  guideText: "Understand the seasons, mountain roads and day-to-day details before you set off.",
   guideLinks: ["When to visit Skardu", "Planning your first Pakistan trip", "Trekking in the Karakoram"],
   faqTitle: "Good journeys start with good questions.",
   faqs: [
@@ -56,7 +56,7 @@ export const en = {
   },
   footerText: "Thoughtfully planned journeys through Skardu, Baltistan and northern Pakistan.",
   footerExplore: "Explore", footerPlan: "Travel essentials", footerContact: "Let's talk",
-  footerLinks: ["All tours", "All destinations", "Travel guides (English)", "About us", "Contact", "Travel safety", "Responsible travel", "Booking terms", "Privacy", "Image credits"],
+  footerLinks: ["All tours", "All destinations", "Travel guides", "About us", "Contact", "Travel safety", "Responsible travel", "Booking terms", "Privacy", "Image credits"],
   footerLocation: "Skardu · Gilgit-Baltistan · Pakistan",
   footerCopyright: "Katpana Desert Tour. All rights reserved.",
   englishContent: "Detailed guides in English",

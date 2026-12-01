@@ -113,6 +113,10 @@ export const tourPackages: TourPackage[] = [
       "Kachura lakes",
       "Shigar Fort",
     ],
+    relatedLinks: [
+      { label: "Katpana Desert Skardu", href: "/destinations/katpana-desert-skardu/" },
+      { label: "Skardu travel guide", href: "/skardu-travel-guide/" },
+    ],
   },
   {
     slug: "deosai-sheosar-lake-4x4-adventure",

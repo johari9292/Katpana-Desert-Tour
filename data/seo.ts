@@ -125,7 +125,7 @@ export const pillarPages: SEOPage[] = [
     imageTitle: "Skardu travel guide for cold desert lakes and mountain routes",
     category: "pillar",
     schemaType: "Article",
-    cta: "Download the Skardu Guide",
+    cta: "Request itinerary options",
     lastUpdated,
     author: seoAuthor,
     sections: [
@@ -135,19 +135,34 @@ export const pillarPages: SEOPage[] = [
       },
       {
         heading: "Best time to visit Skardu Pakistan",
-        body: "May to October gives the easiest Skardu travel season. Summer opens Deosai, Basho, and high jeep routes. September and October bring calmer roads, clear mountain light, apricot harvest colors, and better photography. Winter works for snow views, but flights, heating, and road buffers become more important.",
+        body: commonTravelFaqs[0].answer,
       },
       {
         heading: "How to reach Skardu from Islamabad",
-        body: "The fastest route is the Islamabad to Skardu flight. Weather can cancel mountain flights, so keep one buffer day. By road, travelers follow the Karakoram Highway, turn near Jaglot, and continue on the Skardu road. Hire a driver who knows landslide zones, fuel points, and safe night stops.",
+        body: commonTravelFaqs[1].answer,
       },
       {
         heading: "Skardu hotels jeeps and local planning",
-        body: "Choose a city hotel for markets and restaurants, a Katpana stay for desert sunsets, or Kachura for lake views. Regular cars work for city, airport, Kachura, and Shigar. Use a 4x4 for Deosai, Basho, Askole-side roads, and rough alpine tracks.",
+        body: "Good planning for foreign tourists includes passport-name hotel reservations, airport transfer timing, reliable drivers, clean vehicles, local SIM or WhatsApp communication, cash guidance, clothing expectations, and backup routes for weather delays. K2, Baltoro, Concordia, and restricted trekking corridors need permit checks, guide coordination, porter systems, and clear emergency planning.",
+      },
+      {
+        heading: "Planning around weather",
+        body: "Weather decides many mountain plans. Flights can cancel, Deosai can close, and trekking routes can slow after rain or snow. Check forecasts, use buffer days, and keep a lower-altitude backup such as Shigar, Kachura, Satpara, or Katpana Desert.",
+      },
+      {
+        heading: "Cultural etiquette guidance",
+        body: "Ask before portraits, respect mosques, farms, homes and family spaces, and follow local instructions. Travelers should keep accommodation, driver, insurer and emergency details available offline and share a realistic itinerary with an appropriate contact.",
       },
     ],
-    faqs: commonTravelFaqs,
-    relatedLinks: pillarRelated,
+    faqs: commonTravelFaqs.slice(2),
+    relatedLinks: [
+      { label: "Katpana Desert", href: "/destinations/katpana-desert-skardu/" },
+      { label: "Katpana Desert and Skardu Highlights Tour", href: "/tours/katpana-desert-skardu-highlights-tour/" },
+      { label: "Hotels", href: "/hotels/" },
+      { label: "Skardu tour packages", href: "/tours/" },
+      { label: "Deosai National Park safari", href: "/destinations/deosai-national-park/" },
+      { label: "K2 base camp trek", href: "/treks/k2-base-camp/" },
+    ],
     keywords: [
       "Skardu travel guide",
       "Skardu tourism",

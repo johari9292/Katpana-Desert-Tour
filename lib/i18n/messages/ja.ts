@@ -42,7 +42,7 @@ export const ja: Messages = {
   approachAction: "Katpana Desert Tourについて",
   guideEyebrow: "少しの知識が、旅を豊かに",
   guideTitle: "好奇心と、旅の準備を。",
-  guideText: "出発前に、季節、山岳道路、現地での過ごし方を知っておきましょう。詳しい旅行先ガイドは現在、英語でご案内しています。",
+  guideText: "出発前に、季節、山岳道路、現地での過ごし方を知っておきましょう。",
   guideLinks: ["スカルドゥを訪れる季節", "初めてのパキスタン旅行", "カラコルムのトレッキング"],
   faqTitle: "よい旅は、よい質問から。",
   faqs: [
@@ -58,7 +58,7 @@ export const ja: Messages = {
   },
   footerText: "スカルドゥ、バルティスタン、パキスタン北部を巡る、丁寧につくる旅。",
   footerExplore: "旅を探す", footerPlan: "旅の基本情報", footerContact: "お問い合わせ",
-  footerLinks: ["すべてのツアー", "すべての旅先", "旅行ガイド（英語）", "私たちについて", "お問い合わせ", "旅行の安全情報", "責任ある旅行", "予約条件", "プライバシー", "画像クレジット"],
+  footerLinks: ["すべてのツアー", "すべての旅先", "旅行ガイド", "私たちについて", "お問い合わせ", "旅行の安全情報", "責任ある旅行", "予約条件", "プライバシー", "画像クレジット"],
   footerLocation: "スカルドゥ · ギルギット・バルティスタン · パキスタン",
   footerCopyright: "Katpana Desert Tour. 無断転載を禁じます。",
   englishContent: "詳しいガイドは英語でご案内",

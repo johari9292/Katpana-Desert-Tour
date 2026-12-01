@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-01T14:28:19.435Z",
+  "robots": {
+    "status": 200,
+    "final": "https://www.katpanadesert.com/robots.txt",
+    "sitemapAdvertised": true
+  },
+  "sitemap": {
+    "status": 200,
+    "final": "https://www.katpanadesert.com/sitemap.xml",
+    "bytes": 16324823,
+    "totalUrls": 5940,
+    "missingSample": []
+  },
+  "legacyArticle": {
+    "status": 200,
+    "final": "https://www.katpanadesert.com/articles/katpana-desert-skardu-travel-guide/"
+  }
+}

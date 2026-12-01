@@ -1,0 +1,25 @@
+# International SEO rollout: 1 December 2026
+
+## What is ready locally
+
+- The Katpana destination page adds access and pickup planning, a season recommendation linked to the Gilgit-Baltistan Tourism Department, weather caveats, photography etiquette and an itemized-quote prompt. It links to the existing tour and Skardu guide.
+- The Katpana and Skardu highlights tour has a clearer English search title and description, a flight-weather reminder, written-quote guidance and links to the destination and guide. Tour inclusions must be confirmed in the written quote.
+- The Skardu travel guide has improved arrival, route, weather, etiquette and inquiry guidance, with links to existing destinations, tours, hotels and trekking resources. Changing route conditions still need confirmation before travel.
+- The prior shared-copy corrections remove the false English-only guide claim and correct identified Japanese and German phrases. New destination-page text has machine translations in the other 19 supported languages; existing translations are reused where possible. These translations have not received native editorial review and should not be described as native-verified.
+- Localized inner-page metadata preserves the exact business name in titles and social metadata. Twelve malformed title translations were corrected, including stray text and missing separators. This improves consistency; an effect on search rankings has not been measured.
+
+The owner requested that work proceed now. At the time of this report, the edits are **local and not yet deployed**; deployment requires the explicit approval requested in the brief. See the workflow 1 audit for the patch root cause and rollback procedure. The integrated typecheck, SEO checks, production build, static export and multilingual export checks passed. All 46 localization tests passed. Generated output was additionally checked for the new destination heading and internal links in 19 translations, and the preserved business name in 57 localized titles across the destination, tour and guide. Production must be checked against the published revision.
+
+## Production snapshot before these edits
+
+The raw-HTML sample dated 1 December 2026 at 14:27 UTC covers four templates across 20 locales: homepage, Katpana destination, Katpana tour and Skardu guide. All 80 requests ended at HTTP 200 after following redirects; each had the expected canonical, 21 language alternates and no `noindex` directive. Follow-up HEAD requests found no `X-Robots-Tag: noindex` on the 80 pages. The recorded checks do not prove Google's indexing decisions, browser rendering, complete redirect chains or all alternate target/reciprocity details. The current live sample cannot prove that the local content edits are deployed.
+
+At 14:28 UTC the live `robots.txt` and sitemap returned HTTP 200; the sitemap contained 5,940 URLs, including all 80 sampled pages. The sampled legacy article resolved to the intended current article. A PageSpeed Insights mobile request returned HTTP 429, so its report and field Core Web Vitals remain unavailable. A separate simulated mobile Chrome lab test is recorded in `mobile-lab-2026-12-01.md`; its homepage LCP samples were 11.15 s and 9.50 s, with the hero image as the LCP element. Those samples are not field measurements or a proven diagnosis. Sources: `live-seo-sample-2026-12-01.json` and `live-seo-infrastructure-2026-12-01.json`.
+
+## Measurement baseline and remaining work
+
+The supplied Search Console Web export for 30 August–29 November 2026 recorded 45 clicks and 25,309 impressions. The query `katpana desert` recorded four clicks and 17,386 impressions at an average position of 7.09. The destination URL separately recorded ten clicks and 7,992 impressions at average position 9.79; the export does not connect that query to that URL. The coverage export is historical, and 715 `noindex` exclusions do not establish the present state of those URLs. Current indexed priority URLs by locale and post-publication changes are not measured.
+
+Country × language, page × query × device, native-language SERP rankings, season-matched year-over-year data and qualified inquiries are unavailable. The audit's country × language matrix is a research queue, not a validated market priority. No top-one or top-three counts, post-change improvement or inquiry uplift can be calculated. WhatsApp clicks may be a proxy if measurement is configured and verified; they are not qualified inquiries.
+
+After publication, verify the exact deployed revision, repeat representative crawlability and translated-HTML checks in batches, and inspect priority URLs in Search Console. Retry mobile PageSpeed and record lab versus field data separately. Obtain current filtered Search Console and inquiry data, sample local SERPs by date/country/language/device, and use native reviewers for priority pages before claiming translation quality. Compare subsequent periods using the same definitions and document seasonal effects. Google controls indexing and rankings, which cannot be guaranteed.

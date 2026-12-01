@@ -42,7 +42,7 @@ export const vi: Messages = {
   approachAction: "Tìm hiểu Katpana Desert Tour",
   guideEyebrow: "MỘT CHÚT HIỂU BIẾT GIÚP BẠN ĐI XA HƠN",
   guideTitle: "Mang theo tò mò. Chuẩn bị để khám phá.",
-  guideText: "Tìm hiểu mùa, đường núi và những chi tiết sinh hoạt trước khi khởi hành. Cẩm nang điểm đến chi tiết của chúng tôi hiện được cung cấp bằng tiếng Anh.",
+  guideText: "Tìm hiểu mùa, đường núi và những chi tiết sinh hoạt trước khi khởi hành.",
   guideLinks: ["Nên đến Skardu khi nào", "Lên kế hoạch cho chuyến Pakistan đầu tiên", "Đi bộ đường dài ở Karakoram"],
   faqTitle: "Hành trình tốt bắt đầu từ những câu hỏi đúng.",
   faqs: [
@@ -58,7 +58,7 @@ export const vi: Messages = {
   },
   footerText: "Những hành trình được lên kế hoạch chu đáo qua Skardu, Baltistan và miền bắc Pakistan.",
   footerExplore: "Khám phá", footerPlan: "Thông tin cần biết", footerContact: "Trò chuyện cùng chúng tôi",
-  footerLinks: ["Tất cả tour", "Tất cả điểm đến", "Cẩm nang du lịch (tiếng Anh)", "Về chúng tôi", "Liên hệ", "An toàn du lịch", "Du lịch có trách nhiệm", "Điều khoản đặt chỗ", "Quyền riêng tư", "Nguồn ảnh"],
+  footerLinks: ["Tất cả tour", "Tất cả điểm đến", "Cẩm nang du lịch", "Về chúng tôi", "Liên hệ", "An toàn du lịch", "Du lịch có trách nhiệm", "Điều khoản đặt chỗ", "Quyền riêng tư", "Nguồn ảnh"],
   footerLocation: "Skardu · Gilgit-Baltistan · Pakistan",
   footerCopyright: "Katpana Desert Tour. Bảo lưu mọi quyền.",
   englishContent: "Cẩm nang chi tiết bằng tiếng Anh",

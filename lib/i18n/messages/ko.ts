@@ -42,7 +42,7 @@ export const ko: Messages = {
   approachAction: "Katpana Desert Tour 알아보기",
   guideEyebrow: "작은 정보가 더 좋은 여행을 만듭니다",
   guideTitle: "호기심을 품고, 준비하고 떠나세요.",
-  guideText: "출발 전에 계절, 산악 도로, 현지 생활 정보를 살펴보세요. 자세한 여행지 가이드는 현재 영어로 제공됩니다.",
+  guideText: "출발 전에 계절, 산악 도로, 현지 생활 정보를 살펴보세요.",
   guideLinks: ["스카르두 여행 시기", "첫 파키스탄 여행 준비", "카라코람 트레킹"],
   faqTitle: "좋은 여행은 좋은 질문에서 시작됩니다.",
   faqs: [
@@ -58,7 +58,7 @@ export const ko: Messages = {
   },
   footerText: "스카르두, 발티스탄, 파키스탄 북부를 세심하게 준비한 여정으로 만나보세요.",
   footerExplore: "둘러보기", footerPlan: "여행 필수 정보", footerContact: "문의하기",
-  footerLinks: ["모든 투어", "모든 여행지", "여행 가이드(영어)", "소개", "문의", "여행 안전", "책임 있는 여행", "예약 조건", "개인정보", "사진 출처"],
+  footerLinks: ["모든 투어", "모든 여행지", "여행 가이드", "소개", "문의", "여행 안전", "책임 있는 여행", "예약 조건", "개인정보", "사진 출처"],
   footerLocation: "스카르두 · 길기트발티스탄 · 파키스탄",
   footerCopyright: "Katpana Desert Tour. 모든 권리 보유.",
   englishContent: "자세한 가이드는 영어로 제공",

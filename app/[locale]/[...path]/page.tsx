@@ -5,6 +5,7 @@ import { isLocale, locales, localeInfo, localePath } from "@/lib/i18n/config";
 import { innerRoutes, innerRoute } from "@/lib/i18n/page-registry";
 import { loadTranslation, translateServerTree } from "@/lib/i18n/server-localization";
 import { translateText, type Translation } from "@/lib/i18n/translate";
+import { localizedMetadataText } from "@/lib/i18n/localized-metadata";
 import { pageLanguageAlternates } from "@/lib/i18n/alternates";
 import { jsonLdScript } from "@/lib/seo";
 import clientKeys from "@/data/translations/client-keys.json";
@@ -26,7 +27,7 @@ async function resolve({ params }: Props) {
   return { locale, route, translation: loadTranslation(locale, paths), props: { params: Promise.resolve({ slug: route.slug, locale }) } };
 }
 function localizedMetadata(value: unknown, translation: Translation, key = ""): unknown {
-  if (typeof value === "string") return ["title", "description", "alt"].includes(key) ? translateText(value, translation) : value;
+  if (typeof value === "string") return key === "title" ? localizedMetadataText(value, translation, key) : ["description", "alt"].includes(key) ? translateText(value, translation) : value;
   if (Array.isArray(value)) return value.map((item) => localizedMetadata(item, translation, key));
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, localizedMetadata(item, translation, name)]));
   return value;

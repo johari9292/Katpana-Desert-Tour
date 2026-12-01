@@ -19,6 +19,7 @@ import { absoluteUrl, breadcrumbSchema, createMetadata, jsonLdScript, organizati
 interface TourPageProps {
   params: Promise<{
     slug: string;
+    locale?: string;
   }>;
 }
 
@@ -29,7 +30,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: TourPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const tour = getTourBySlug(slug);
 
   if (!tour) {
@@ -39,9 +40,10 @@ export async function generateMetadata({ params }: TourPageProps): Promise<Metad
     };
   }
 
+  const isEnglishKatpanaTour = slug === "katpana-desert-skardu-highlights-tour" && (!locale || locale === "en");
   return createMetadata({
-    title: tour.metaTitle ?? `${tour.primaryKeyword ?? tour.title} | ${BRAND_NAME}`,
-    description: tour.metaDescription ?? `${tour.primaryKeyword ?? tour.title} package with itinerary, inclusions, local Skardu planning and route support. Book now.`,
+    title: isEnglishKatpanaTour ? "Katpana Desert & Skardu Tour: 4-Day Itinerary" : tour.metaTitle ?? `${tour.primaryKeyword ?? tour.title} | ${BRAND_NAME}`,
+    description: isEnglishKatpanaTour ? "Plan a private four-day Skardu trip with Katpana Desert, Kachura lakes and Shigar. Explore the itinerary and request an itemized quote." : tour.metaDescription ?? `${tour.primaryKeyword ?? tour.title} package with itinerary, inclusions, local Skardu planning and route support. Book now.`,
     path: tour.canonicalPath ?? `/tours/${tour.slug}`,
     image: tour.image,
     imageAlt: tour.imageAlt ?? `${tour.title} tour package in Skardu and Gilgit-Baltistan Pakistan`,
@@ -161,6 +163,9 @@ export default async function TourPage({ params }: TourPageProps) {
 
             <section className="mt-12">
               <h2 className="font-display text-4xl font-bold leading-tight text-skardu-snow">Itinerary</h2>
+              {tour.slug === "katpana-desert-skardu-highlights-tour" ? (
+                <p className="mt-4 leading-7 text-skardu-ash">Keep the first and last day flexible because mountain flights depend heavily on weather.</p>
+              ) : null}
               <div className="mt-6 grid gap-4">
                 {tour.itinerary.map((day) => (
                   <div key={`${day.day}-${day.title}`} className="rounded-2xl border border-skardu-mist bg-skardu-stone/65 p-5">
@@ -172,7 +177,9 @@ export default async function TourPage({ params }: TourPageProps) {
               </div>
             </section>
 
-            <section className="mt-12 grid gap-5 md:grid-cols-2">
+            <section className="mt-12">
+              <p className="mb-5 leading-7 text-skardu-ash">Your quote should state the itinerary, accommodation level, transport, inclusions and exclusions before payment.</p>
+              <div className="grid gap-5 md:grid-cols-2">
               <div className="rounded-2xl border border-skardu-mist bg-skardu-stone/65 p-5">
                 <h2 className="font-display text-3xl font-bold text-skardu-snow">Included</h2>
                 <ul className="mt-5 grid gap-3 text-sm leading-6 text-skardu-ash">
@@ -188,6 +195,7 @@ export default async function TourPage({ params }: TourPageProps) {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              </div>
               </div>
             </section>
 

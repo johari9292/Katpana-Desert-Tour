@@ -42,7 +42,7 @@ export const ms: Messages = {
   approachAction: "Kenali Katpana Desert Tour",
   guideEyebrow: "SEDIKIT PENGETAHUAN MEMBAWA BANYAK MANFAAT",
   guideTitle: "Datang dengan rasa ingin tahu. Mengembara dengan persediaan.",
-  guideText: "Fahami musim, jalan pergunungan dan keperluan harian sebelum bertolak. Panduan destinasi terperinci kami kini tersedia dalam bahasa Inggeris.",
+  guideText: "Fahami musim, jalan pergunungan dan keperluan harian sebelum bertolak.",
   guideLinks: ["Bila hendak melawat Skardu", "Merancang perjalanan pertama ke Pakistan", "Kembara di Karakoram"],
   faqTitle: "Perjalanan yang baik bermula dengan soalan yang tepat.",
   faqs: [
@@ -58,7 +58,7 @@ export const ms: Messages = {
   },
   footerText: "Perjalanan yang dirancang dengan teliti merentasi Skardu, Baltistan dan Pakistan utara.",
   footerExplore: "Terokai", footerPlan: "Maklumat penting", footerContact: "Hubungi kami",
-  footerLinks: ["Semua lawatan", "Semua destinasi", "Panduan perjalanan (Inggeris)", "Tentang kami", "Hubungi", "Keselamatan perjalanan", "Pelancongan bertanggungjawab", "Syarat tempahan", "Privasi", "Kredit gambar"],
+  footerLinks: ["Semua lawatan", "Semua destinasi", "Panduan perjalanan", "Tentang kami", "Hubungi", "Keselamatan perjalanan", "Pelancongan bertanggungjawab", "Syarat tempahan", "Privasi", "Kredit gambar"],
   footerLocation: "Skardu · Gilgit-Baltistan · Pakistan",
   footerCopyright: "Katpana Desert Tour. Hak cipta terpelihara.",
   englishContent: "Panduan terperinci dalam bahasa Inggeris",
