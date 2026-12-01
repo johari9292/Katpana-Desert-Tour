@@ -18,6 +18,8 @@ function closestGeneratedWidth(requestedWidth: number) {
  * to committed, pre-sized files while remote/non-JPEG images retain their URL.
  */
 export default function staticImageLoader({ src, width }: StaticImageLoaderProps) {
+  // Hotel images are downloaded at web size and have no generated variants.
+  if (src.startsWith("/images/hotels/")) return src;
   const localJpeg = src.match(/^\/images\/(.+)\.jpe?g$/i);
 
   if (!localJpeg) {

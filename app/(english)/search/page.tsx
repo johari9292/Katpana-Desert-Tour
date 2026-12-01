@@ -4,7 +4,6 @@ import PageHeader from "@/components/PageHeader";
 import SiteSearch, { type SearchEntry } from "@/components/SiteSearch";
 import { reviewedArticles } from "@/data/articles";
 import { destinations } from "@/data/destinations";
-import { hotels } from "@/data/hotels";
 import { seoPages } from "@/data/seo";
 import { tourPackages } from "@/data/tours";
 import { staticTrendingArticles } from "@/data/trending-static";
@@ -20,7 +19,6 @@ export const metadata: Metadata = createMetadata({
 });
 
 const searchEntries = deduplicateEntries([
-  ...hotels.map((hotel) => ({ href: canonicalPath(`/hotels/${hotel.slug}`), title: hotel.name, summary: `Accommodation listing in ${hotel.district}.`, type: "Hotel or resort", searchText: `${hotel.name} ${hotel.district} hotel resort accommodation` })),
   ...tourPackages.map((tour) => ({
     href: canonicalPath(tour.canonicalPath ?? `/tours/${tour.slug}`),
     title: tour.title,

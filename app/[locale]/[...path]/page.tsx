@@ -23,7 +23,7 @@ async function resolve({ params }: Props) {
   if (!isLocale(locale) || locale === "en") notFound();
   const route = innerRoute("/" + path.join("/"));
   if (!route) notFound();
-  return { locale, route, translation: loadTranslation(locale, paths), props: { params: Promise.resolve({ slug: route.slug }) } };
+  return { locale, route, translation: loadTranslation(locale, paths), props: { params: Promise.resolve({ slug: route.slug, locale }) } };
 }
 function localizedMetadata(value: unknown, translation: Translation, key = ""): unknown {
   if (typeof value === "string") return ["title", "description", "alt"].includes(key) ? translateText(value, translation) : value;

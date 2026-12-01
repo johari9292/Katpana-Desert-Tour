@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { translateClientTree, translateText, type Translation } from "@/lib/i18n/translate";
 import { localePath } from "@/lib/i18n/config";
+import { hotelCopy } from "@/lib/hotel-copy";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 
 export interface SearchEntry {
@@ -15,6 +16,22 @@ export interface SearchEntry {
 
 export default function SiteSearch({ entries, translation }: { entries: SearchEntry[]; translation?: Translation }) {
   const [query, setQuery] = useState("");
+  const [hotelEntries, setHotelEntries] = useState<SearchEntry[]>([]);
+  const locale = translation?.locale || "en";
+  // Load hotel data separately to avoid embedding it in every static search page.
+  useEffect(() => {
+    let active = true;
+    import("@/data/hotels").then(({ hotels }) => {
+      if (!active) return;
+      const copy = hotelCopy(locale);
+      setHotelEntries(hotels.map((hotel) => ({
+        href: localePath(locale, "/hotels/" + hotel.slug + "/"), title: hotel.name,
+        summary: copy.hotelMeta, type: copy.directory,
+        searchText: hotel.name + " " + hotel.district
+      })));
+    }).catch(() => { if (active) setHotelEntries([]); });
+    return () => { active = false; };
+  }, [locale]);
 
   useEffect(() => {
     const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim().slice(0, 100) ?? "";
@@ -23,12 +40,13 @@ export default function SiteSearch({ entries, translation }: { entries: SearchEn
 
   const results = useMemo(() => {
     const terms = normalizeText(query).split(" ").filter(Boolean);
-    if (!terms.length) return entries;
-    return entries.filter((entry) => {
+    const allEntries = [...entries, ...hotelEntries];
+    if (!terms.length) return allEntries;
+    return allEntries.filter((entry) => {
       const haystack = normalizeText([entry.searchText, entry.title, entry.summary, entry.type].join(" "));
       return terms.every((term) => haystack.includes(term));
     });
-  }, [entries, query]);
+  }, [entries, hotelEntries, query]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

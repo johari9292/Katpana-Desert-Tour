@@ -9,14 +9,18 @@ import MobileBookingBar from "@/components/MobileBookingBar";
 import { SITE_URL } from "@/constants/brand";
 import { getMessages } from "./index";
 import { type Locale, localePath } from "./config";
+import { hotelCopy } from "@/lib/hotel-copy";
 import { textKey, translateText, translateElementProps, translateHref, type Translation } from "./translate";
 
 export { loadTranslation } from "./dictionaries";
 const dataTextKeys = new Set(["title", "name", "label", "summary", "overview", "description", "duration", "region", "bestSeason", "type", "heading", "body", "question", "answer", "excerpt"]);
 export function translateData(value: unknown, translation: Translation, key = ""): unknown {
-  // Hotel listings currently link to English-only pages; their names and directory
-  // summaries are not part of the site's translated editorial corpus.
-  if (value && typeof value === "object" && !Array.isArray(value) && (value as { type?: string }).type === "Hotel or resort") return value;
+  // Hotel names are proper nouns; translate their search labels without adding
+  // hundreds of property names to the site's editorial translation corpus.
+  if (value && typeof value === "object" && !Array.isArray(value) && (value as { type?: string }).type === "Hotel or resort") {
+    const entry = value as Record<string, unknown>;
+    return { ...entry, href: typeof entry.href === "string" ? translateHref(entry.href, translation) : entry.href, type: hotelCopy(translation.locale).nav, summary: hotelCopy(translation.locale).hotelMeta };
+  }
   if (typeof value === "string") {
     if (key === "href") return translateHref(value, translation);
     if (key === "searchText") return value;

@@ -10,7 +10,9 @@ async function collect() {
   const corpus = new Set();
   const client = new Set();
   const dictionary = new Proxy({}, { get(_, key) { if (typeof key === "string" && /[a-zA-Z]/.test(key)) corpus.add(key); return key; } });
-  const routes = innerRoutes();
+  // Hotels have their own compact, locale-specific interface dictionary; property
+  // names and addresses must not become thousands of required translation keys.
+  const routes = innerRoutes().filter((route) => route.path !== "/hotels" && !route.path.startsWith("/hotels/"));
   const translation = { locale: "fr", paths: ["/", ...routes.map((route) => route.path)], dictionary };
   for (const route of routes) {
     const props = { params: Promise.resolve({ slug: route.slug }) };

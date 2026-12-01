@@ -10,25 +10,27 @@ import * as page5 from "@/app/(english)/contact/page";
 import * as page6 from "@/app/(english)/destinations/page";
 import * as page7 from "@/app/(english)/destinations/[slug]/page";
 import * as page8 from "@/app/(english)/gilgit-baltistan-tourism/page";
-import * as page9 from "@/app/(english)/image-credits/page";
-import * as page10 from "@/app/(english)/international-pakistan-tours/page";
-import * as page11 from "@/app/(english)/karakoram-highway-travel/page";
-import * as page12 from "@/app/(english)/pakistan-mountain-tourism/page";
-import * as page13 from "@/app/(english)/pakistan-trekking-guide/page";
-import * as page14 from "@/app/(english)/privacy/page";
-import * as page15 from "@/app/(english)/responsible-travel/page";
-import * as page16 from "@/app/(english)/search/page";
-import * as page17 from "@/app/(english)/skardu-travel-guide/page";
-import * as page18 from "@/app/(english)/skardu-videos/page";
-import * as page19 from "@/app/(english)/testimonials/page";
-import * as page20 from "@/app/(english)/tours/page";
-import * as page21 from "@/app/(english)/tours/[slug]/page";
-import * as page22 from "@/app/(english)/travel-guides/page";
-import * as page23 from "@/app/(english)/travel-safety/page";
-import * as page24 from "@/app/(english)/treks/[slug]/page";
-import * as page25 from "@/app/(english)/trending/page";
-import * as page26 from "@/app/(english)/trending/[slug]/page";
-import * as page27 from "@/app/(english)/why-skardu/page";
+import * as page9 from "@/app/(english)/hotels/page";
+import * as page10 from "@/app/(english)/hotels/[slug]/page";
+import * as page11 from "@/app/(english)/image-credits/page";
+import * as page12 from "@/app/(english)/international-pakistan-tours/page";
+import * as page13 from "@/app/(english)/karakoram-highway-travel/page";
+import * as page14 from "@/app/(english)/pakistan-mountain-tourism/page";
+import * as page15 from "@/app/(english)/pakistan-trekking-guide/page";
+import * as page16 from "@/app/(english)/privacy/page";
+import * as page17 from "@/app/(english)/responsible-travel/page";
+import * as page18 from "@/app/(english)/search/page";
+import * as page19 from "@/app/(english)/skardu-travel-guide/page";
+import * as page20 from "@/app/(english)/skardu-videos/page";
+import * as page21 from "@/app/(english)/testimonials/page";
+import * as page22 from "@/app/(english)/tours/page";
+import * as page23 from "@/app/(english)/tours/[slug]/page";
+import * as page24 from "@/app/(english)/travel-guides/page";
+import * as page25 from "@/app/(english)/travel-safety/page";
+import * as page26 from "@/app/(english)/treks/[slug]/page";
+import * as page27 from "@/app/(english)/trending/page";
+import * as page28 from "@/app/(english)/trending/[slug]/page";
+import * as page29 from "@/app/(english)/why-skardu/page";
 
 type PageModule = { default: (props: { params: Promise<{ slug: string }> }) => ReactNode | Promise<ReactNode>; metadata?: Metadata; generateMetadata?: (props: { params: Promise<{ slug: string }> }) => Metadata | Promise<Metadata>; generateStaticParams?: () => { slug: string }[] };
 export const pageRegistry: { pattern: string; module: PageModule }[] = [
@@ -41,25 +43,27 @@ export const pageRegistry: { pattern: string; module: PageModule }[] = [
   { pattern: "/destinations", module: page6 },
   { pattern: "/destinations/[slug]", module: page7 },
   { pattern: "/gilgit-baltistan-tourism", module: page8 },
-  { pattern: "/image-credits", module: page9 },
-  { pattern: "/international-pakistan-tours", module: page10 },
-  { pattern: "/karakoram-highway-travel", module: page11 },
-  { pattern: "/pakistan-mountain-tourism", module: page12 },
-  { pattern: "/pakistan-trekking-guide", module: page13 },
-  { pattern: "/privacy", module: page14 },
-  { pattern: "/responsible-travel", module: page15 },
-  { pattern: "/search", module: page16 },
-  { pattern: "/skardu-travel-guide", module: page17 },
-  { pattern: "/skardu-videos", module: page18 },
-  { pattern: "/testimonials", module: page19 },
-  { pattern: "/tours", module: page20 },
-  { pattern: "/tours/[slug]", module: page21 },
-  { pattern: "/travel-guides", module: page22 },
-  { pattern: "/travel-safety", module: page23 },
-  { pattern: "/treks/[slug]", module: page24 },
-  { pattern: "/trending", module: page25 },
-  { pattern: "/trending/[slug]", module: page26 },
-  { pattern: "/why-skardu", module: page27 }
+  { pattern: "/hotels", module: page9 },
+  { pattern: "/hotels/[slug]", module: page10 },
+  { pattern: "/image-credits", module: page11 },
+  { pattern: "/international-pakistan-tours", module: page12 },
+  { pattern: "/karakoram-highway-travel", module: page13 },
+  { pattern: "/pakistan-mountain-tourism", module: page14 },
+  { pattern: "/pakistan-trekking-guide", module: page15 },
+  { pattern: "/privacy", module: page16 },
+  { pattern: "/responsible-travel", module: page17 },
+  { pattern: "/search", module: page18 },
+  { pattern: "/skardu-travel-guide", module: page19 },
+  { pattern: "/skardu-videos", module: page20 },
+  { pattern: "/testimonials", module: page21 },
+  { pattern: "/tours", module: page22 },
+  { pattern: "/tours/[slug]", module: page23 },
+  { pattern: "/travel-guides", module: page24 },
+  { pattern: "/travel-safety", module: page25 },
+  { pattern: "/treks/[slug]", module: page26 },
+  { pattern: "/trending", module: page27 },
+  { pattern: "/trending/[slug]", module: page28 },
+  { pattern: "/why-skardu", module: page29 }
 ];
 
 export function innerRoutes() {

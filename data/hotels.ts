@@ -45,6 +45,8 @@ export const hotelSources: Record<string, { description: string; label: string; 
   "lokal rooms x skardu (katpana retreat)|skardu": { description: "The Gilgit-Baltistan tourism directory lists this property as LOKAL Rooms x Skardu (Katpana Retreat).", label: "Gilgit-Baltistan tourism directory", url: "https://www.dtsgb.gog.pk/directory/hotels/1847" },
   "serena altit fort residence|hunza": { description: "Serena places this heritage residence at Altit Fort in Hunza.", label: "Serena Altit Fort official website", url: "https://www.serenahotels.com/altit-fort" },
   "hunza serena hotel|hunza": { description: "Serena places this hotel in Karimabad, Hunza.", label: "Hunza Serena Hotel official website", url: "https://www.serenahotels.com/hunza" },
+  "sost serena hotel|hunza": { description: "Serena places this hotel in Lower Sost, Gojal, Hunza.", label: "Sost Serena Hotel official website", url: "https://www.serenahotels.com/sost" },
+  "shangrila resort skardu|skardu": { description: "Shangrila Resort is located by Lower Kachura Lake.", label: "Gilgit-Baltistan Tourism Department", url: "https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/kachura-lake-shangrila-lake" },
   "serena khaplu palace & residence|ghanche": { description: "Serena describes Khaplu Palace as a heritage hotel in a former royal residence.", label: "Serena Khaplu Palace official website", url: "https://www.serenahotels.com/khaplu-palace" },
   "shigar fort residence|shigar": { description: "Serena describes Shigar Fort as a heritage hotel in Shigar Valley.", label: "Serena Shigar Fort official website", url: "https://www.serenahotels.com/shigar-fort" }
 };
