@@ -2,6 +2,7 @@ import { loadTranslation } from "@/lib/i18n/dictionaries";
 import { pageLanguageAlternates } from "@/lib/i18n/alternates";
 import { reviewedArticles } from "@/data/articles";
 import { destinations } from "@/data/destinations";
+import { hotels } from "@/data/hotels";
 import { seoPages } from "@/data/seo";
 import { tourPackages } from "@/data/tours";
 import { staticTrendingArticles } from "@/data/trending-static";
@@ -42,6 +43,8 @@ function sitemapEntries(): SitemapEntry[] {
     ),
     entry("/tours", { image: "/images/katpana-skardu-hero.jpg" }),
     entry("/destinations", { image: "/images/katpana-skardu-hero.jpg" }),
+    entry("/hotels", { image: "/images/places/katapana-desert.jpg" }),
+    ...hotels.map((hotel) => entry(`/hotels/${hotel.slug}`)),
     ...(reviewedArticles.length ? [entry("/articles")] : []),
     entry("/travel-guides"),
     entry("/why-skardu", { image: "/images/katpana-skardu-hero.jpg" }),
@@ -79,6 +82,7 @@ function sitemapEntries(): SitemapEntry[] {
 
   const expanded = entries.flatMap((item) => {
     const path = new URL(item.url).pathname;
+    if (path === "/hotels/" || path.startsWith("/hotels/")) return [item];
     if (locales.some(({ code }) => localePath(code) === path)) return [item];
     return locales.filter(({ code }) => code === "en" || loadTranslation(code, []).complete).map(({ code }) => ({ ...item, url: absoluteUrl(localePath(code, path)), alternates: pageLanguageAlternates(path) }));
   });

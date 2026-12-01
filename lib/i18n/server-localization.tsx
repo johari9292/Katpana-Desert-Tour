@@ -14,6 +14,9 @@ import { textKey, translateText, translateElementProps, translateHref, type Tran
 export { loadTranslation } from "./dictionaries";
 const dataTextKeys = new Set(["title", "name", "label", "summary", "overview", "description", "duration", "region", "bestSeason", "type", "heading", "body", "question", "answer", "excerpt"]);
 export function translateData(value: unknown, translation: Translation, key = ""): unknown {
+  // Hotel listings currently link to English-only pages; their names and directory
+  // summaries are not part of the site's translated editorial corpus.
+  if (value && typeof value === "object" && !Array.isArray(value) && (value as { type?: string }).type === "Hotel or resort") return value;
   if (typeof value === "string") {
     if (key === "href") return translateHref(value, translation);
     if (key === "searchText") return value;
