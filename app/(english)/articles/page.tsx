@@ -3,28 +3,26 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import { BRAND_NAME, SITE_URL } from "@/constants/brand";
-import { articleCategories, reviewedArticles } from "@/data/articles";
+import { articleCategories, articles } from "@/data/articles";
 import { createMetadata, jsonLdScript } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Pakistan and Skardu Travel Articles | Katpana Desert Tour",
   description: "Pakistan and Skardu travel articles for international visitors covering routes, hotels, cars, Deosai, Kachura and culture.",
   path: "/articles",
-  imageAlt: "Pakistan and Skardu travel articles for international Gilgit-Baltistan tourism",
-  index: reviewedArticles.length > 0
+  imageAlt: "Pakistan and Skardu travel articles for international Gilgit-Baltistan tourism"
 });
 
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Pakistan, Skardu and Gilgit-Baltistan travel articles",
-  numberOfItems: reviewedArticles.length,
-  itemListElement: reviewedArticles.map((article, index) => ({
+  numberOfItems: articles.length,
+  itemListElement: articles.map((article, index) => ({
     "@type": "ListItem",
     position: index + 1,
     url: `${SITE_URL}/articles/${article.slug}/`,
-    name: article.title,
-    description: article.excerpt
+    name: article.title
   }))
 };
 
@@ -33,7 +31,7 @@ export default function ArticlesPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden bg-skardu-void text-skardu-snow">
-      {reviewedArticles.length ? (
+      {articles.length ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(itemListSchema)} />
       ) : null}
       <PageHeader />
@@ -55,9 +53,9 @@ export default function ArticlesPage() {
             </Link>
           </div>
 
-          {reviewedArticles.length ? <div className="mt-9 grid gap-9 sm:mt-12 sm:gap-10">
+          {articles.length ? <div className="mt-9 grid gap-9 sm:mt-12 sm:gap-10">
             {categories.map((category) => {
-              const categoryArticles = reviewedArticles.filter((article) => article.category === category);
+              const categoryArticles = articles.filter((article) => article.category === category);
 
               if (!categoryArticles.length) return null;
 

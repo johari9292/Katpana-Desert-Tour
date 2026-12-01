@@ -101,7 +101,6 @@ require("./i18n-source.cjs").registerSourceLoader();
 const { innerRoutes } = require("../lib/i18n/page-registry.ts");
 const { localePath } = require("../lib/i18n/config.ts");
 const { pageLanguageAlternates } = require("../lib/i18n/alternates.ts");
-const { loadTranslation } = require("../lib/i18n/dictionaries.ts");
 const routes = innerRoutes();
 for (const route of routes) {
   const sourceFile = path.join(config.outputRoot, route.path.slice(1), "index.html");
@@ -124,12 +123,11 @@ for (const route of routes) {
     if (canonical.length !== 1 || canonical[0].href !== expected.get(locale.code)) failures.push(localizedPath + ": incorrect canonical");
     checkAlternates(tags, localizedPath, expected);
     const noindex = /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(head);
-    const ready = loadTranslation(locale.code, []).complete;
-    if ((!ready || sourceNoindex) && !noindex) failures.push(localizedPath + ": missing translation/editorial noindex gate");
+    if (sourceNoindex && !noindex) failures.push(localizedPath + ": source page indexing restriction was not preserved");
     const url = config.siteUrl + localizedPath;
     const inSitemap = sitemap.includes("<loc>" + url + "</loc>");
     if (noindex && inSitemap) failures.push(localizedPath + ": noindex page appears in sitemap");
-    if (ready && !noindex && !inSitemap && sitemap.includes("<loc>" + sourceCanonical + "</loc>")) failures.push(localizedPath + ": translated canonical missing from sitemap");
+    if (!noindex && !inSitemap && sitemap.includes("<loc>" + sourceCanonical + "</loc>")) failures.push(localizedPath + ": translated canonical missing from sitemap");
     const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([, json]) => {
       try { const value = JSON.parse(json); return value["@graph"] || [value]; } catch { return []; }
     });

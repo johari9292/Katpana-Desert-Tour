@@ -6,8 +6,7 @@ export const metadata: Metadata = createMetadata({
   title: "Image Credits | Katpana Desert Tour",
   description: "Creator, source, license and modification details for destination photography used by Katpana Desert Tour.",
   path: "/image-credits",
-  imageAlt: "Golden sand dunes with a parked 4x4 below snow-covered mountains near Skardu",
-  index: false
+  imageAlt: "Golden sand dunes with a parked 4x4 below snow-covered mountains near Skardu"
 });
 
 const commonModification =

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import SiteSearch, { type SearchEntry } from "@/components/SiteSearch";
-import { reviewedArticles } from "@/data/articles";
+import { articles } from "@/data/articles";
 import { destinations } from "@/data/destinations";
 import { seoPages } from "@/data/seo";
 import { tourPackages } from "@/data/tours";
@@ -14,8 +14,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "Search Katpana Desert Tour itineraries, destinations, treks, and practical northern Pakistan travel guides.",
   path: "/search",
-  imageAlt: "Katpana Desert dunes and Karakoram mountains near Skardu",
-  index: false
+  imageAlt: "Katpana Desert dunes and Karakoram mountains near Skardu"
 });
 
 const searchEntries = deduplicateEntries([
@@ -56,7 +55,7 @@ const searchEntries = deduplicateEntries([
     type: page.category === "trek" ? "Trek guide" : page.category === "blog" ? "Travel guide" : "Planning guide",
     searchText: [page.title, page.excerpt, page.primaryKeyword, ...page.keywords].join(" ")
   })),
-  ...reviewedArticles.map((article) => ({
+  ...articles.map((article) => ({
     href: canonicalPath(`/articles/${article.slug}`),
     title: article.title,
     summary: article.excerpt,

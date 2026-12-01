@@ -44,7 +44,7 @@ Release thresholds and field-measurement guidance are in [PERFORMANCE_BUDGET.md]
 
 ## Content publication gate
 
-The generated `/articles/` inventory is an editorial workspace. Draft URLs remain accessible for review and existing bookmarks, but use `noindex,follow`, emit no Article schema, receive no internal promotion and stay outside the sitemap until every required review field is present. See [CONTENT_EDITORIAL_WORKFLOW.md](./CONTENT_EDITORIAL_WORKFLOW.md).
+The generated `/articles/` inventory includes draft and reviewed guides. Both are indexable, listed in the article archive and sitemap, and available in site search. Drafts remain unreviewed and do not emit review-specific Article schema or review dates. See [CONTENT_EDITORIAL_WORKFLOW.md](./CONTENT_EDITORIAL_WORKFLOW.md).
 
 The indexable guide architecture starts at `/travel-guides/` and connects the strongest existing destination, tour, trekking and logistics resources by search intent.
 Cluster ownership and semantic coverage are documented in [SEO_CONTENT_MAP.md](./SEO_CONTENT_MAP.md). Production-only tasks are in [SEO_LAUNCH_OPERATIONS.md](./SEO_LAUNCH_OPERATIONS.md).
@@ -53,7 +53,7 @@ Cluster ownership and semantic coverage are documented in [SEO_CONTENT_MAP.md](.
 
 The trending workflow uses a bounded catalog of travel intents such as Deosai access, Katpana conditions, Skardu 4x4 routes and K2 logistics. The daily production job creates one dated public update, records the generated source/evidence context, posts it to the configured Make Facebook webhook, and can trigger a static-site deploy hook.
 
-The build sync also consolidates relevant legacy archive rows into aggregate demand signals for existing canonical SEO guides. It never republishes the archived AI copy. While no reviewed update exists, the homepage and `/trending/` use those signals to promote maintained guide URLs; the empty trending hub remains `noindex` and outside the sitemap.
+The build sync also consolidates relevant legacy archive rows into aggregate demand signals for existing canonical SEO guides. It never republishes the archived AI copy. While no reviewed update exists, the homepage and `/trending/` use those signals to promote maintained guide URLs; the trending hub remains indexable and listed in the sitemap.
 
 Apply the editorial migrations in order, including `202610160001_restore_daily_article_publishing.sql`, then deploy the Edge Function:
 

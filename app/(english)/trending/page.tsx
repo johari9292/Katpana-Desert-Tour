@@ -13,8 +13,7 @@ export const metadata: Metadata = createMetadata({
   description: "Practical Skardu, Deosai, Katpana, K2 and Karakoram travel updates for planning your next trip.",
   path: "/trending",
   image: "/images/places/katapana-desert.jpg",
-  imageAlt: "Katpana Cold Desert near Skardu with Karakoram mountains",
-  index: hasApprovedArticles
+  imageAlt: "Katpana Cold Desert near Skardu with Karakoram mountains"
 });
 
 const trendingSchema = {

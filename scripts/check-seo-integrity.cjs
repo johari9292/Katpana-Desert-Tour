@@ -56,8 +56,9 @@ for (const file of files) {
 }
 
 const sitemap = fs.readFileSync(path.join(root, "app", "sitemap.xml", "route.ts"), "utf8");
-if (!/reviewedArticles/.test(sitemap)) failures.push("sitemap: generated article drafts must be filtered through reviewedArticles");
-if (/entry\(["']\/search/.test(sitemap)) failures.push("sitemap: noindex search route must not be listed");
+if (!/\.\.\.articles\.map\(/.test(sitemap)) failures.push("sitemap: all article pages must be included");
+if (!/entry\(["']\/search/.test(sitemap)) failures.push("sitemap: indexable search landing page must be listed");
+if (!/entry\(["']\/image-credits/.test(sitemap)) failures.push("sitemap: indexable image credits page must be listed");
 
 const trendingArchive = fs.readFileSync(path.join(root, "data", "trending-static.ts"), "utf8");
 if (!/TrendingArticle/.test(trendingArchive)) failures.push("trending archive: typed editorial archive export is missing");

@@ -42,9 +42,7 @@ export async function generateMetadata(input: Props): Promise<Metadata> {
     ...metadata,
     alternates: { canonical: url, languages: pageLanguageAlternates(sourcePath) },
     openGraph: { ...metadata.openGraph, url, locale: localeInfo(locale).ogLocale,
-      alternateLocale: locales.filter(({ code }) => code !== locale).map(({ ogLocale }) => ogLocale) },
-    // Never index a temporary English fallback while a dictionary is being prepared.
-    ...(!translation.complete ? { robots: { index: false, follow: true } } : {})
+      alternateLocale: locales.filter(({ code }) => code !== locale).map(({ ogLocale }) => ogLocale) }
   };
 }
 export default async function LocalizedInnerPage(input: Props) {

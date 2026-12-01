@@ -39,8 +39,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description: article.excerpt.slice(0, 152),
     path: `/articles/${article.slug}`,
     imageAlt: "Katpana Desert dunes beneath the Karakoram mountains near Skardu",
-    type: "article",
-    index: isReviewedArticle(article)
+    type: "article"
   });
 }
 

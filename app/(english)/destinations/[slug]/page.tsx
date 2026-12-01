@@ -17,6 +17,7 @@ import { absoluteUrl, breadcrumbSchema, createMetadata, jsonLdScript } from "@/l
 interface DestinationPageProps {
   params: Promise<{
     slug: string;
+    locale?: string;
   }>;
 }
 
@@ -27,7 +28,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: DestinationPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const destination = getDestinationBySlug(slug);
 
   if (!destination) {
@@ -37,9 +38,10 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
     };
   }
 
+  const isEnglishKatpana = slug === "katpana-desert-skardu" && (!locale || locale === "en");
   return createMetadata({
-    title: destination.metaTitle ?? `${destination.primaryKeyword ?? destination.name} Guide | ${BRAND_NAME}`,
-    description: destination.metaDescription ?? `${destination.primaryKeyword ?? destination.name} guide with route tips, best season, activities and Skardu travel advice. Explore.`,
+    title: isEnglishKatpana ? "Katpana Desert Skardu: Cold Desert Travel Guide" : destination.metaTitle ?? `${destination.primaryKeyword ?? destination.name} Guide | ${BRAND_NAME}`,
+    description: isEnglishKatpana ? "Explore Katpana Desert near Skardu. Plan sunrise and sunset visits, photography, nearby Katpana Lake and local tour options." : destination.metaDescription ?? `${destination.primaryKeyword ?? destination.name} guide with route tips, best season, activities and Skardu travel advice. Explore.`,
     path: destination.canonicalPath ?? `/destinations/${destination.slug}`,
     image: destination.image,
     imageAlt: destination.imageAlt ?? `${destination.name} destination guide in Skardu Gilgit-Baltistan Pakistan`,

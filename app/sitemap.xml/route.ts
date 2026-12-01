@@ -1,6 +1,5 @@
-import { loadTranslation } from "@/lib/i18n/dictionaries";
 import { pageLanguageAlternates } from "@/lib/i18n/alternates";
-import { reviewedArticles } from "@/data/articles";
+import { articles, isReviewedArticle } from "@/data/articles";
 import { destinations } from "@/data/destinations";
 import { hotels } from "@/data/hotels";
 import { seoPages } from "@/data/seo";
@@ -45,7 +44,9 @@ function sitemapEntries(): SitemapEntry[] {
     entry("/destinations", { image: "/images/katpana-skardu-hero.jpg" }),
     entry("/hotels", { image: "/images/places/katapana-desert.jpg" }),
     ...hotels.map((hotel) => entry(`/hotels/${hotel.slug}`)),
-    ...(reviewedArticles.length ? [entry("/articles")] : []),
+    entry("/articles"),
+    entry("/search"),
+    entry("/image-credits"),
     entry("/travel-guides"),
     entry("/why-skardu", { image: "/images/katpana-skardu-hero.jpg" }),
     entry("/skardu-videos"),
@@ -56,7 +57,7 @@ function sitemapEntries(): SitemapEntry[] {
     entry("/privacy"),
     entry("/travel-safety"),
     entry("/responsible-travel"),
-    ...(staticTrendingArticles.length ? [entry("/trending")] : []),
+    entry("/trending"),
     ...seoPages.map((page) => entry(page.path)),
     ...tourPackages.map((tour) =>
       entry(tour.canonicalPath ?? `/tours/${tour.slug}`, {
@@ -68,9 +69,9 @@ function sitemapEntries(): SitemapEntry[] {
         image: destination.image
       })
     ),
-    ...reviewedArticles.map((article) =>
+    ...articles.map((article) =>
       entry(`/articles/${article.slug}`, {
-        lastModified: article.reviewedAt
+        lastModified: isReviewedArticle(article) ? article.reviewedAt : undefined
       })
     ),
     ...staticTrendingArticles.map((article) =>
@@ -83,7 +84,7 @@ function sitemapEntries(): SitemapEntry[] {
   const expanded = entries.flatMap((item) => {
     const path = new URL(item.url).pathname;
     if (locales.some(({ code }) => localePath(code) === path)) return [item];
-    return locales.filter(({ code }) => code === "en" || loadTranslation(code, []).complete).map(({ code }) => ({ ...item, url: absoluteUrl(localePath(code, path)), alternates: pageLanguageAlternates(path) }));
+    return locales.map(({ code }) => ({ ...item, url: absoluteUrl(localePath(code, path)), alternates: pageLanguageAlternates(path) }));
   });
   return Array.from(new Map(expanded.map((item) => [item.url, item])).values());
 }

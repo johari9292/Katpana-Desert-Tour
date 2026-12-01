@@ -17,7 +17,10 @@ async function collect() {
   for (const route of routes) {
     const props = { params: Promise.resolve({ slug: route.slug }) };
     await translateServerTree(await route.module.default(props), translation, {});
-    const meta = route.module.generateMetadata ? await route.module.generateMetadata(props) : route.module.metadata;
+    // Collect metadata for the same locale as the translated page. Some pages
+    // intentionally provide different search snippets for English visitors.
+    const metadataProps = { params: Promise.resolve({ slug: route.slug, locale: translation.locale }) };
+    const meta = route.module.generateMetadata ? await route.module.generateMetadata(metadataProps) : route.module.metadata;
     function metadataText(value, key = "") {
       if (typeof value === "string" && ["title", "description", "alt"].includes(key)) corpus.add(textKey(value));
       else if (value && typeof value === "object") Object.entries(value).forEach(([name, child]) => metadataText(child, name));
