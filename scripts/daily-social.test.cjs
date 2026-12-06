@@ -220,3 +220,48 @@ test("clean captions keep only the travel hook, invitation and hashtags", () => 
     validateCopy({ topic: "Askole winter trip ideas", caption });
   }
 });
+
+test("Make REST updates only the daily media in the live blueprint and uses a version guard", async () => {
+  const { createMakeClient, dailyModules, updateDailyMedia } = require("./make-rest.cjs");
+  const gate = { name: "Only fresh content for today in Pakistan", conditions: [[{ a: "{{1.content_date}}" }]] };
+  const blueprint = { name: "Katpana", flow: [
+    { id: 1, module: "util:SetVariables", mapper: { variables: [{ name: "content_date", value: "2026-11-28" }], scope: "roundtrip" } },
+    { id: 2, module: "builtin:BasicRouter", routes: [
+      { flow: [{ id: 3, module: "facebook-pages:CreatePostWithPhotos", mapper: { message: "{{1.caption}}" }, filter: gate }] },
+      { flow: [{ id: 4, module: "facebook-pages:uploadAReel", disabled: true }] },
+      { flow: [
+        { id: 5, module: "facebook-pages:uploadAReel", parameters: { __IMTCONN__: 123 }, mapper: { uploadMethod: "data", data: "old" }, filter: gate },
+        { id: 8, module: "instagram-business:CreateAReelPost", mapper: { video_url: "{{1.instagram_video_url}}" } },
+      ] },
+    ] },
+  ], metadata: { version: 1 } };
+  const calls = [];
+  const make = createMakeClient({ token: "mock-secret", endpoint: "https://eu1.make.com/mcp/v2",
+    fetcher: async (url, options) => {
+      calls.push([url, options]);
+      return Response.json(options.method === "GET" ? { response: { blueprint, version: 9 } } : { scenario: { id: 8551535 }, scenarioVersion: { version: 10, draft: false } });
+    },
+  });
+  const snapshot = await make.read();
+  const variables = [{ name: "content_date", value: "2026-12-06" }];
+  const updated = updateDailyMedia(snapshot.blueprint, { variables, data: "new", title: "Today", description: "Credited video" });
+  await make.save({ blueprint: updated, version: snapshot.version });
+  assert.equal(calls[0][0], "https://eu1.make.com/api/v2/scenarios/8551535/blueprint?draft=false");
+  assert.equal(calls[0][1].headers.Authorization, "Token mock-secret");
+  assert.equal(calls[1][1].method, "PATCH");
+  const body = JSON.parse(calls[1][1].body);
+  assert.equal(body.baseVersion, 9);
+  assert.equal(body.scheduling, undefined);
+  const result = JSON.parse(body.blueprint);
+  assert.deepEqual(dailyModules(result).config.mapper, { variables, scope: "roundtrip" });
+  assert.equal(dailyModules(result).reel.mapper.data, "new");
+  assert.equal(dailyModules(blueprint).reel.mapper.data, "old");
+  assert.deepEqual(result.flow[1].routes.slice(0, 2), blueprint.flow[1].routes.slice(0, 2));
+  assert.deepEqual(dailyModules(result).reel.parameters, dailyModules(blueprint).reel.parameters);
+  assert.deepEqual(dailyModules(result).instagram, dailyModules(blueprint).instagram);
+  assert.throws(() => createMakeClient({ token: "mock-secret", endpoint: "https://eu1.make.com.evil.example" }), /regional/);
+  const stale = createMakeClient({ token: "mock-secret", fetcher: async () => new Response("mock-secret", { status: 409 }) });
+  await assert.rejects(stale.save({ blueprint: updated, version: 9 }), /changed during preparation/);
+  const unauthorized = createMakeClient({ token: "mock-secret", fetcher: async () => new Response("mock-secret", { status: 401 }) });
+  await assert.rejects(unauthorized.read(), (error) => /scenarios:read/.test(error.message) && !error.message.includes("mock-secret"));
+});

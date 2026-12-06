@@ -122,7 +122,13 @@ runner allowance. No additional video-generator account has been enabled.
 ## Maintenance
 
 Repository secrets: `MAKE_MCP_API_KEY` and `MAKE_MCP_URL`. Values are encrypted
-in GitHub's secret store and never committed. They are already configured.
+in GitHub's secret store and never committed. The preparation worker uses the
+Make REST API, so `MAKE_MCP_API_KEY` must contain a Make API token with
+`scenarios:read` and `scenarios:write` permissions for the scenario. The URL
+identifies the Make region. A Toolbox key or OAuth-only credential is not a
+substitute for this API token. After changing the worker, deploy it to the
+repository's default branch and check a preparation run in GitHub Actions;
+applying a patch locally alone does not change the scheduled workflow.
 
 ```powershell
 npm.cmd run social:prepare -- --dry-run

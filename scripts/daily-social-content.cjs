@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
-const { callMake } = require("./make-mcp.cjs");
+const { createMakeClient, dailyModules, updateDailyMedia } = require("./make-rest.cjs");
 const { pakistanDate, checkedDate } = require("./reel-topic.cjs");
 const { render } = require("./create-topic-reel.cjs");
 const { selectDailyPhotos, creditsFor } = require("./social-photos.cjs");
@@ -11,10 +11,9 @@ const { selectMedia } = require("./social-media.cjs");
 const { recordedMusic } = require("./social-recorded-music.cjs");
 const { hostOriginalVideo } = require("./social-hosting.cjs");
 
-const { singleReelOperations, WEBSITE_URL, instagramCaption } = require("./social-policy.cjs");
+const { WEBSITE_URL, instagramCaption } = require("./social-policy.cjs");
 
 const HISTORY = ".supabase/social-history.json";
-const SCENARIO = 8551535;
 const PIPELINE = "live-trends-photos-v10";
 const geography = /\b(skardu|hunza|katpana|deosai|kachura|shigar|khaplu|astore|rama|askole|karakoram|k2|baltistan|gilgit|pakistan)\b/i;
 const travel = /\b(touris\w*|travel\w*|trek\w*|adventure\w*|valley|valleys|mountain\w*|lake\w*|snow\w*|flight\w*|aircraft|air connectivity|desert|heritage|base camp)\b/i;
@@ -71,11 +70,6 @@ function nextDate(now = new Date()) {
   return new Date(`${today}T09:00:00+05:00`) > now ? today : pakistanDate(new Date(now.getTime() + 86400000));
 }
 
-function check(result) {
-  if (result.isError || result.structuredContent?.errors?.length || !result.structuredContent) throw new Error(JSON.stringify(result));
-  return result.structuredContent;
-}
-
 function evergreenCandidates(date) {
   return ["Katpana desert", "Hunza valley", "Skardu mountain views", "Deosai plains", "Kachura lake", "Shigar fort", "Khaplu palace", "Astore valley", "K2 trekking"].map((idea) => ({
     title: idea, context: "Evergreen travel planning inspiration",
@@ -89,12 +83,10 @@ async function prepare(date, dryRun = false) {
   if (new Date(`${date}T09:00:00+05:00`) <= new Date()) throw new Error("The publishing slot has passed.");
   fs.mkdirSync(".supabase", { recursive: true });
   let history = fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, "utf8")) : [];
-  const snapshot = check(await callMake("scenario_get", { scenarioId: SCENARIO }));
-  if (snapshot.modules.some((module) => module.filter?.name === "Single live Reel test")) {
-    throw new Error("A live publishing test is in progress. Retry preparation after its schedule is restored.");
-  }
-  const existing = check(await callMake("scenario_module_get", { scenarioId: SCENARIO, moduleIds: [1] })).modules[0];
-  const values = Object.fromEntries((existing.config.mapper.variables || []).map((entry) => [entry.name, entry.value]));
+  const make = createMakeClient();
+  const snapshot = await make.read();
+  const modules = dailyModules(snapshot.blueprint);
+  const values = Object.fromEntries(modules.config.mapper.variables.map((entry) => [entry.name, entry.value]));
   // The slot is verified to be in the future above; replace obsolete pending
   // content without treating that unpublished draft as a previously used story.
   const replacingPending = values.content_date === date && values.pipeline_version !== PIPELINE;
@@ -146,7 +138,7 @@ async function prepare(date, dryRun = false) {
   const reel = render({ post: postFile, date, out: directory,
     ...(media.video ? { video: media.video.path, videoCredit: media.video.credit } : { photos: photos.length > 1 ? photos.slice(1) : photos }),
     ...(media.music ? { music: media.music.path, musicCredit: media.music.credit, musicStart: media.music.start } : {}) });
-  if (snapshot.modules.some((module) => module.module === "instagram-business:CreateAReelPost" && !module.disabled)) instagramCaption(reel.caption);
+  if (!modules.instagram.disabled && !modules.instagram.flags?.disabled) instagramCaption(reel.caption);
   const ffmpeg = process.env.FFMPEG_PATH || (process.platform === "win32" ? path.resolve(".supabase/package/ffmpeg.exe") : "ffmpeg");
   const photo = path.join(directory, "post.jpg");
   const video = fs.readFileSync(reel.video);
@@ -163,7 +155,7 @@ async function prepare(date, dryRun = false) {
   const mediaHash = createHash("sha256").update(video).digest("hex");
   if (history.some((entry) => entry.mediaHash === mediaHash)) throw new Error("Rendered video repeats a previous day's file.");
   let instagramVideoUrl = "";
-  const instagramEnabled = snapshot.modules.some((module) => module.module === "instagram-business:CreateAReelPost" && !module.disabled);
+  const instagramEnabled = !modules.instagram.disabled && !modules.instagram.flags?.disabled;
   if (instagramEnabled && !dryRun) {
     const marker = ".supabase/instagram-hosting-failed.txt";
     if (fs.existsSync(marker)) fs.unlinkSync(marker);
@@ -185,27 +177,16 @@ async function prepare(date, dryRun = false) {
     { name: "source_kind", value: candidate.kind }, { name: "media_hash", value: mediaHash },
     { name: "publish_enabled", value: true },
   ];
-  const gate = { name: "Only fresh content for today in Pakistan", conditions: [[
-    { a: "{{1.publish_enabled}}", o: "boolean:equal", b: true },
-    { a: "{{1.content_date}}", o: "text:equal", b: '{{formatDate(now; "YYYY-MM-DD"; "Asia/Karachi")}}' },
-  ]] };
-  const args = {
-    scenarioId: SCENARIO, expectedLastEdit: snapshot.scenario.lastEdit,
-    operations: [
-      { op: "module_config_set", moduleId: 1, label: "Fresh daily topic and media", config: { parameters: {}, mapper: { variables } } },
-      { op: "module_config_set", moduleId: 3, config: { parameters: { __IMTCONN__: 7833051 }, mapper: { page_id: "668690229664491", message: "{{1.caption}}", photos: [{ type: "data", fileName: "daily-travel.jpg", data: '{{toBinary(1.photo_base64; "base64")}}' }] } } },
-      { op: "filter_set", moduleId: 3, filter: gate },
-      ...singleReelOperations(snapshot.modules),
-      { op: "module_config_set", moduleId: 5, label: "Fresh daily Reel", config: { parameters: { __IMTCONN__: 7833051 }, mapper: { page_id: "668690229664491", uploadMethod: "data", fileName: "daily-travel.mp4", data: `{{toBinary("${video.toString("base64")}"; "base64")}}`, title: copy.topic, description: reel.caption } } },
-      { op: "filter_set", moduleId: 5, filter: gate },
-    ],
-  };
-  if (Buffer.byteLength(JSON.stringify(args)) > 950000) throw new Error("Generated media exceeds the Make request budget.");
+  const blueprint = updateDailyMedia(snapshot.blueprint, {
+    variables,
+    data: `{{toBinary("${video.toString("base64")}"; "base64")}}`,
+    title: copy.topic,
+    description: reel.caption,
+  });
+  if (Buffer.byteLength(JSON.stringify({ blueprint: JSON.stringify(blueprint), baseVersion: snapshot.version })) > 950000)
+    throw new Error("Generated media exceeds the Make request budget.");
   if (!dryRun) {
-    // Fetch the concurrency token again after rendering. Abort if someone edited the scenario.
-    const current = check(await callMake("scenario_get", { scenarioId: SCENARIO }));
-    if (current.scenario.lastEdit !== snapshot.scenario.lastEdit) throw new Error("Make was edited during preparation. Retry after inspecting the scenario.");
-    check(await callMake("scenario_patch", args));
+    await make.save({ blueprint, version: snapshot.version });
     history.push({ date, topic: copy.topic, caption: copy.caption, reelCaption: copy.reelCaption, sourceUrl: candidate.url, sourceTitle: candidate.title, sourceKind: candidate.kind, destination: copy.destination, angle: copy.angle, mediaHash, photos, media: { videos: media.video?.id, music: media.music?.id } });
     fs.writeFileSync(HISTORY, JSON.stringify(history.slice(-90), null, 2));
   }
