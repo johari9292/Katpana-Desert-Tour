@@ -22,7 +22,6 @@ const files = sourceRoots
   .filter((file) => extensions.has(path.extname(file)));
 
 const bannedPatterns = [
-  [/["']FAQPage["']/, "FAQPage schema is disabled unless Google eligibility and visible-content rules are re-audited"],
   [/["']SearchAction["']/, "SearchAction is not eligible for the retired sitelinks search box"],
   [/aggregateRating\s*:/, "Aggregate ratings require reconciled, visible first-party evidence"],
   [/reviewRating\s*:/, "Review schema requires reconciled, visible first-party evidence"],

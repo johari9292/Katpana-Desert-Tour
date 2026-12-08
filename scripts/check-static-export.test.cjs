@@ -8,7 +8,7 @@ const { spawnSync } = require("node:child_process");
 const check = path.join(__dirname, "check-static-export.cjs");
 const origin = "https://www.katpanadesert.com";
 
-test("sitemap validation rejects nonexistent, noindex and redirected entries", () => {
+test("export validation rejects invalid sitemap entries and FAQ schema mismatches", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "seo-export-"));
   try {
     const out = path.join(dir, "out");
@@ -21,6 +21,14 @@ test("sitemap validation rejects nonexistent, noindex and redirected entries", (
     const run = () => spawnSync(process.execPath, [check], { cwd: dir, encoding: "utf8" });
     config([]); sitemap();
     assert.equal(run().status, 0);
+    const faq = { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: "When?", acceptedAnswer: { "@type": "Answer", text: "May & October." } }] };
+    const faqHtml = () => html("/").replace("</body>", '<details><summary>When?</summary><p>May &amp; October.</p></details><script type="application/ld+json">' + JSON.stringify(faq) + '</script></body>');
+    fs.writeFileSync(path.join(out, "index.html"), faqHtml());
+    assert.equal(run().status, 0);
+    faq.mainEntity[0].acceptedAnswer.text = "Different answer";
+    fs.writeFileSync(path.join(out, "index.html"), faqHtml());
+    assert.match(run().stderr, /FAQPage question and answer must match visible content/);
+    fs.writeFileSync(path.join(out, "index.html"), html("/"));
     sitemap(`<url><loc>${origin}/missing/</loc></url>`);
     assert.match(run().stderr, /does not have exactly one indexable canonical page/);
     sitemap();

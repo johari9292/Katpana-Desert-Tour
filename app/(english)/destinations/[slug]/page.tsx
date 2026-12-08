@@ -58,7 +58,8 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
     notFound();
   }
 
-  const overview = slug === "katpana-desert-skardu" && (!locale || locale === "en")
+  const isEnglishKatpana = slug === "katpana-desert-skardu" && (!locale || locale === "en");
+  const overview = isEnglishKatpana
     ? "Katpana Desert is a cold desert near Skardu Airport, known for dunes, lake views and mountain backdrops. Plan your visit around daylight, changing weather and local road access."
     : destination.overview;
   const relatedDestinations = getRelatedDestinations(destination, 3);
@@ -66,7 +67,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
     .filter((tour) => tour.region.toLowerCase().includes(destination.region.toLowerCase().split(" ")[0]))
     .slice(0, 3);
   const destinationUrl = absoluteUrl(destination.canonicalPath ?? `/destinations/${destination.slug}`);
-  const destinationFaqs = destination.faqs ?? buildDestinationFaqs(destination);
+  const destinationFaqs = isEnglishKatpana ? katpanaFaqs : destination.faqs ?? buildDestinationFaqs(destination);
   const whatsappUrl = buildWhatsAppURL(
     WHATSAPP_MAIN,
     `Hi ${BRAND_NAME}, I want to include ${destination.name} in a private itinerary. Please ask for my dates, group size and route priorities.`
@@ -79,12 +80,16 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
 
   const destinationSchema = {
     "@context": "https://schema.org",
-    "@type": "TouristDestination",
+    "@type": isEnglishKatpana ? "TouristAttraction" : "TouristDestination",
     "@id": `${destinationUrl}#destination`,
     name: destination.name,
     description: overview,
     image: absoluteUrl(destination.image),
     url: destinationUrl,
+    ...(isEnglishKatpana ? {
+      address: { "@type": "PostalAddress", addressLocality: "Skardu", addressRegion: "Gilgit-Baltistan", addressCountry: "PK" },
+      geo: { "@type": "GeoCoordinates", latitude: 35.31597493, longitude: 75.59970428 }
+    } : {}),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": destinationUrl
@@ -101,6 +106,10 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden bg-skardu-void text-skardu-snow">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(destinationSchema)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbSchema(breadcrumbs))} />
+      {isEnglishKatpana && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: destinationFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } }))
+      })} />}
       <PageHeader />
       <article className="px-5 pb-20 pt-32 lg:px-8 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(280px,0.28fr)]">
@@ -111,7 +120,12 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
               <span className="text-skardu-ash">{destination.region}</span>
             </div>
             <h1 className="mt-5 font-display text-5xl font-bold leading-none text-skardu-snow md:text-7xl">{destination.name}</h1>
-            <p className="mt-6 text-xl leading-9 text-skardu-ash">{overview}</p>
+            {isEnglishKatpana ? (
+              <section aria-label="Quick answer" className="mt-6">
+                <h2 className="text-sm font-black uppercase tracking-[0.14em] text-skardu-gold">Quick answer</h2>
+                <p className="mt-2 text-xl leading-9 text-skardu-ash">{overview} May to October is the regional tourism department’s recommended period; winter snow and road access vary.</p>
+              </section>
+            ) : <p className="mt-6 text-xl leading-9 text-skardu-ash">{overview}</p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <TrackedLink
                 href={whatsappUrl}
@@ -169,6 +183,15 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
             {destination.slug === "katpana-desert-skardu" ? (
               <section className="mt-12" aria-labelledby="katpana-visit-planning">
                 <h2 id="katpana-visit-planning" className="font-display text-4xl font-bold leading-tight text-skardu-snow">Plan your Katpana Desert visit</h2>
+                {isEnglishKatpana && <div className="mt-5 overflow-x-auto"><table className="w-full border-collapse text-left text-base leading-7 text-skardu-ash">
+                  <caption className="pb-3 text-left font-bold text-skardu-snow">Katpana Desert: key facts</caption>
+                  <tbody>
+                    <tr className="border-b border-skardu-mist"><th scope="row" className="py-3 pr-5 text-skardu-snow">Location</th><td className="py-3">Skardu, Gilgit-Baltistan, Pakistan; near Skardu Airport.</td></tr>
+                    <tr className="border-b border-skardu-mist"><th scope="row" className="py-3 pr-5 text-skardu-snow">Map reference</th><td className="py-3">35.31597493, 75.59970428, according to the Gilgit-Baltistan Tourism Department.</td></tr>
+                    <tr className="border-b border-skardu-mist"><th scope="row" className="py-3 pr-5 text-skardu-snow">Season</th><td className="py-3">May to October is recommended by the tourism department; winter snow is possible, not guaranteed.</td></tr>
+                    <tr className="border-b border-skardu-mist"><th scope="row" className="py-3 pr-5 text-skardu-snow">Fees and stays</th><td className="py-3">Confirm current access, fees, camping permission and accommodation availability locally before booking.</td></tr>
+                  </tbody>
+                </table></div>}
                 <div className="mt-4 space-y-4 text-lg leading-9 text-skardu-ash">
                   <p>Katpana is near Skardu Airport and can be reached from Skardu by road. Confirm the pickup point and current access with your driver before setting out.</p>
                   <p>The Gilgit-Baltistan Tourism Department recommends May to October for a visit. Winter can bring snow to the dunes, but snowfall and road conditions vary; check locally before travelling.</p>
@@ -285,3 +308,12 @@ function buildDestinationFaqs(destination: NonNullable<ReturnType<typeof getDest
     }
   ];
 }
+
+const katpanaFaqs = [
+  { question: "What is the best time to visit Katpana Desert?", answer: "The Gilgit-Baltistan Tourism Department recommends May to October. Winter can offer snow-covered dunes, but snowfall and road access change with conditions." },
+  { question: "How far is Katpana Desert from Skardu Airport?", answer: "Katpana is near Skardu Airport. The tourism department describes it as minutes away, but the distance and travel time depend on your starting point, chosen stop and road conditions." },
+  { question: "What is the altitude of Katpana Desert?", answer: "Katpana is a high-altitude desert near Skardu. The regional tourism department does not give an exact elevation for the desert in its destination listing, and the terrain varies." },
+  { question: "Can I camp or find hotels near Katpana Desert?", answer: "Accommodation is available in the wider Skardu area. For camping or glamping, confirm current availability, landowner permission, facilities and the full price with the provider before booking." },
+  { question: "Does Katpana Desert get snow in winter?", answer: "Winter can bring snow to the dunes, but it is not guaranteed. Check the forecast and local road access before travelling and take warm layers." },
+  { question: "Is there an entry fee for Katpana Desert?", answer: "Fees can depend on the specific site, activity or provider. Confirm current access charges and any vehicle, parking or activity fees before your visit." }
+];

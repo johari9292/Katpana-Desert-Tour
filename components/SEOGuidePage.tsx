@@ -20,6 +20,19 @@ export default function SEOGuidePage({ page }: { page: SEOPage }) {
     { label: page.primaryKeyword, href: page.path }
   ];
   const pageSchema = page.schemaType === "TouristDestination" ? seoDestinationSchema(page) : seoArticleSchema(page);
+  // These guides' structured questions and answers are sourced from the same
+  // array as the visible FAQ, including when the server localizes the page.
+  const faqSchema = ["best-time-to-visit-skardu", "skardu-weather-month-by-month"].includes(page.slug)
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: page.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer }
+        }))
+      }
+    : null;
   const whatsappUrl = buildWhatsAppURL(
     WHATSAPP_MAIN,
     `Hi ${BRAND_NAME}, I am reading ${page.title} and want a route matched to my dates and group.`
@@ -29,6 +42,7 @@ export default function SEOGuidePage({ page }: { page: SEOPage }) {
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden bg-skardu-void text-skardu-snow">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(pageSchema)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbSchema(breadcrumbs))} />
+      {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqSchema)} /> : null}
       <PageHeader />
       <article className="px-5 pb-20 pt-32 lg:px-8 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(280px,0.3fr)]">

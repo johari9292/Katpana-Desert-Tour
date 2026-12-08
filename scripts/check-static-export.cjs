@@ -20,6 +20,15 @@ function walk(directory) {
 
 const htmlFiles = walk(outputRoot).filter((file) => file.endsWith(".html"));
 
+
+function visibleText(value) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+  return value.replace(/<[^>]*>/g, "").replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (entity, code) => {
+    if (code[0] !== "#") return named[code.toLowerCase()] ?? entity;
+    return String.fromCodePoint(code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10));
+  }).replace(/\s+/g, " ").trim();
+}
+
 for (const file of htmlFiles) {
   const size = fs.statSync(file).size;
   if (size > 300 * 1024) failures.push(`${path.relative(root, file)}: HTML is ${Math.ceil(size / 1024)} KB (budget: 300 KB)`);
@@ -99,7 +108,19 @@ for (const file of htmlFiles) {
 
   for (const script of html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)) {
     try {
-      JSON.parse(script[1]);
+      const schema = JSON.parse(script[1]);
+      if (schema["@type"] === "FAQPage") {
+        const visibleFaqs = [...html.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+          .map((match) => [visibleText(match[1]), visibleText(match[2])]);
+        if (!Array.isArray(schema.mainEntity) || !schema.mainEntity.length) failures.push(relativeFile + ": FAQPage has no questions");
+        else for (const faq of schema.mainEntity) {
+          const question = typeof faq.name === "string" ? visibleText(faq.name) : "";
+          const answer = typeof faq.acceptedAnswer?.text === "string" ? visibleText(faq.acceptedAnswer.text) : "";
+          if (!question || !answer || !visibleFaqs.some(([q, a]) => q === question && a === answer)) {
+            failures.push(relativeFile + ": FAQPage question and answer must match visible content");
+          }
+        }
+      }
     } catch {
       failures.push(`${relativeFile}: malformed JSON-LD`);
     }

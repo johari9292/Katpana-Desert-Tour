@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!hotel) return {};
   const t = hotelCopy(hotelLocale(value));
   const photo = hotelPhoto(hotel);
-  return createMetadata({ title: `${hotel.name}, ${hotel.district} | ${t.directory}`, description: `${hotel.name} — ${t.hotelMeta}.`, path: `/hotels/${hotel.slug}`, image: photo?.src || "/images/places/katapana-desert.jpg", imageAlt: photo?.title || t.landscape });
+  const location = hotel.district === "Location not specified" ? "" : `, ${hotel.district}`;
+  return createMetadata({ title: `${hotel.name}${location} | ${t.directory}`, description: `${hotel.name}${location} — ${hotel.phones.length ? t.hotelMeta : t.details}.`, path: `/hotels/${hotel.slug}`, image: photo?.src || "/images/places/katapana-desert.jpg", imageAlt: photo?.title || t.landscape });
 }
 
 export default async function HotelPage({ params }: Props) {
