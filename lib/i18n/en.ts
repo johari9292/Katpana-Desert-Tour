@@ -1,6 +1,6 @@
 export const en = {
-  metaTitle: "Private Skardu & Northern Pakistan Tours | Katpana Desert Tour",
-  metaDescription: "Discover Skardu, Hunza and the Karakoram with a locally planned private Pakistan tour. Explore routes, seasons and tailor your trip with Katpana Desert Tour.",
+  metaTitle: "Skardu Tours & Katpana Desert | Katpana Desert Tour",
+  metaDescription: "Plan a private Skardu tour with local guidance. Explore Katpana Desert, Kachura lakes, Hunza and Karakoram routes, with an itinerary tailored to your trip.",
   nav: ["Journeys", "Destinations", "Our approach", "Travel guides", "Plan my trip"],
   language: "Language",
   menu: "Menu",

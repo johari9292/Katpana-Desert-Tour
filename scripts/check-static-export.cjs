@@ -106,8 +106,12 @@ for (const file of htmlFiles) {
   }
 
   if (canonicals[0]) {
+    const relativeOutputFile = path.relative(outputRoot, file).split(path.sep).join("/");
+    const outputPath = relativeOutputFile === "index.html" ? "/" :
+      `/${relativeOutputFile.replace(/(?:\/index)?\.html$/, "/")}`;
     seoPages.push({
       file: relativeFile,
+      outputPath,
       canonical: canonicals[0][1],
       noindex: /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)
     });
@@ -120,26 +124,58 @@ if (!fs.existsSync(sitemapPath)) {
 } else {
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const sitemapSet = new Set(sitemapUrls);
   const duplicateSitemapUrls = [...new Set(sitemapUrls.filter((url, index) => sitemapUrls.indexOf(url) !== index))];
   const canonicalOwners = new Map();
+  const { pathToRegexp } = require("next/dist/compiled/path-to-regexp");
+  // Vercel redirect source patterns are case-sensitive; use the same path
+  // pattern syntax that Next provides for the deployed configuration.
+  const redirects = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")).redirects || [];
+  const redirectPatterns = redirects.map(({ source }) => ({ source, pattern: pathToRegexp(source, [], { sensitive: true, strict: true }) }));
+  const netlifyRedirectsFile = path.join(root, "public", "_redirects");
+  const netlifyRedirects = fs.existsSync(netlifyRedirectsFile)
+    ? new Set(fs.readFileSync(netlifyRedirectsFile, "utf8").split(/\r?\n/).map((line) => line.trim().split(/\s+/)[0]).filter((source) => source.startsWith("/") && !source.includes("*") && !source.includes(":")))
+    : new Set();
 
   if (duplicateSitemapUrls.length) failures.push(`sitemap.xml: duplicate URL(s): ${duplicateSitemapUrls.join(", ")}`);
   if (sitemap.includes("__editorial-archive-empty")) failures.push("sitemap.xml: build-only editorial sentinel found");
 
   for (const page of seoPages) {
-    const inSitemap = sitemapUrls.includes(page.canonical);
+    const inSitemap = sitemapSet.has(page.canonical);
     if (page.noindex && inSitemap) failures.push(`${page.file}: noindex canonical is listed in sitemap.xml`);
     if (!page.noindex && !inSitemap) failures.push(`${page.file}: indexable canonical is missing from sitemap.xml`);
 
     if (!page.noindex) {
       const owners = canonicalOwners.get(page.canonical) ?? [];
-      owners.push(page.file);
+      owners.push(page);
       canonicalOwners.set(page.canonical, owners);
     }
   }
 
   for (const [canonical, owners] of canonicalOwners) {
-    if (owners.length > 1) failures.push(`duplicate indexable canonical ${canonical}: ${owners.join(", ")}`);
+    if (owners.length > 1) failures.push(`duplicate indexable canonical ${canonical}: ${owners.map((page) => page.file).join(", ")}`);
+  }
+
+  // Every sitemap URL must identify its own exported, indexable canonical page.
+  for (const url of sitemapUrls) {
+    const owners = canonicalOwners.get(url) ?? [];
+    if (owners.length !== 1) {
+      failures.push(`sitemap.xml: ${url} does not have exactly one indexable canonical page`);
+      continue;
+    }
+    try {
+      const parsed = new URL(url);
+      const matchingRedirect = redirectPatterns.find(({ pattern }) => pattern.test(parsed.pathname));
+      if (matchingRedirect || netlifyRedirects.has(parsed.pathname)) {
+        failures.push(`sitemap.xml: ${url} matches a configured redirect`);
+      }
+      if (parsed.origin !== "https://www.katpanadesert.com" || parsed.search || parsed.hash ||
+          decodeURIComponent(parsed.pathname) !== owners[0].outputPath) {
+        failures.push(`sitemap.xml: ${url} is not the exported page's own canonical URL (${owners[0].file})`);
+      }
+    } catch {
+      failures.push(`sitemap.xml: invalid URL ${url}`);
+    }
   }
 }
 

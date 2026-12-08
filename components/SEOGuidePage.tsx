@@ -11,6 +11,9 @@ import { breadcrumbSchema, jsonLdScript, seoArticleSchema, seoDestinationSchema 
 
 export default function SEOGuidePage({ page }: { page: SEOPage }) {
   const parentHref = page.category === "trek" ? "/pakistan-trekking-guide/" : "/travel-guides/";
+  const planningLinks = page.slug === "best-time-to-visit-skardu"
+    ? [...authorityLinks, { label: "Deosai National Park", href: "https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/deosai" }]
+    : authorityLinks;
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: page.category === "trek" ? "Treks" : "Travel guides", href: parentHref },
@@ -89,7 +92,7 @@ export default function SEOGuidePage({ page }: { page: SEOPage }) {
             <div className="mt-5 rounded-2xl border border-skardu-mist bg-skardu-stone/65 p-5">
               <h2 className="font-display text-3xl font-bold text-skardu-snow">Official planning references</h2>
               <div className="mt-5 grid gap-4">
-                {authorityLinks.map((link) => (
+                {planningLinks.map((link) => (
                   <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="block border-t border-skardu-mist pt-4 text-sm font-bold leading-6 text-skardu-teal first:border-t-0 first:pt-0">
                     {link.label}
                   </a>

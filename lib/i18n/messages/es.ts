@@ -1,8 +1,8 @@
 import type { Messages } from "../en";
 
 export const es: Messages = {
-  metaTitle: "Viajes privados a Skardu y al norte de Pakistán | Katpana Desert Tour",
-  metaDescription: "Descubre Skardu, Hunza y el Karakórum con un viaje privado planificado por un equipo local. Explora rutas y temporadas y diseña tu viaje con Katpana Desert Tour.",
+  metaTitle: "Viajes privados a Skardu y al desierto de Katpana | Katpana Desert Tour",
+  metaDescription: "Descubre el desierto de Katpana, Skardu y Hunza con un viaje privado planificado por un equipo local. Explora rutas y temporadas en el norte de Pakistán.",
   nav: ["Viajes", "Destinos", "Nuestra filosofía", "Guías de viaje", "Planificar mi viaje"], language: "Idioma", menu: "Menú", close: "Cerrar",
   heroEyebrow: "EL NORTE DE PAKISTÁN, A TU MEDIDA", heroTitle: "Hay lugares que se quedan contigo.", heroText: "Dunas de un desierto frío. Lagos alpinos. El gran Karakórum. Descubre otra cara de Pakistán con un viaje diseñado a tu alrededor.",
   heroPrimary: "Encuentra tu viaje", heroSecondary: "Lo planeamos juntos", heroLocation: "Desierto de Katpana · Skardu, Pakistán", heroAlt: "Dunas del desierto de Katpana con las montañas del Karakórum al fondo",

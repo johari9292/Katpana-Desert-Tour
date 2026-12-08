@@ -5,9 +5,9 @@ import { createMetadata } from "@/lib/seo";
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...createMetadata({
-    title: "Private Skardu & Northern Pakistan Tours | Katpana Desert Tour",
+    title: "Skardu Tours & Katpana Desert | Katpana Desert Tour",
     description:
-      "Discover Skardu, Hunza and the Karakoram with a locally planned private Pakistan tour. Explore routes, seasons and tailor your trip with Katpana Desert Tour.",
+      "Plan a private Skardu tour with local guidance. Explore Katpana Desert, Kachura lakes, Hunza and Karakoram routes, with an itinerary tailored to your trip.",
     path: "/",
     imageAlt: "Katpana Desert Tour Skardu cold desert and Karakoram travel Pakistan"
   }),

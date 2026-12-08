@@ -56,6 +56,7 @@
 .hero-bottom { position: absolute; inset: auto clamp(32px, 6.7vw, 110px) 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .hero-bottom p { display: flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: .05em; }
 .hero-bottom svg { width: 16px; height: 16px; }
+.hero-bottom .hero-location-link { display: inline; width: auto; height: auto; border: 0; border-radius: 0; font-size: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .hero-bottom a { display: grid; place-items: center; width: 37px; height: 44px; border: 1px solid #ffffff66; border-radius: 24px; font-size: 20px; }
 .modern-trust { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 90px); padding-block: 29px; border-bottom: 1px solid var(--line); }
 .modern-trust p { display: flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 500; }

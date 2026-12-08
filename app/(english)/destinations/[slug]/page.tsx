@@ -39,9 +39,10 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
   }
 
   const isEnglishKatpana = slug === "katpana-desert-skardu" && (!locale || locale === "en");
+  const isEnglishKachura = slug === "upper-kachura-lake" && (!locale || locale === "en");
   return createMetadata({
     title: isEnglishKatpana ? "Katpana Desert Skardu: Cold Desert Travel Guide" : destination.metaTitle ?? `${destination.primaryKeyword ?? destination.name} Guide | ${BRAND_NAME}`,
-    description: isEnglishKatpana ? "Explore Katpana Desert near Skardu. Plan sunrise and sunset visits, photography, nearby Katpana Lake and local tour options." : destination.metaDescription ?? `${destination.primaryKeyword ?? destination.name} guide with route tips, best season, activities and Skardu travel advice. Explore.`,
+    description: isEnglishKatpana ? "Explore Katpana Desert in Skardu: plan for cold-desert weather, sunrise and sunset, Katpana Lake and locally planned tours." : isEnglishKachura ? "Plan your Upper Kachura Lake visit from Skardu, including the village walk, boating, autumn views and seasonal travel tips." : destination.metaDescription ?? `${destination.primaryKeyword ?? destination.name} guide with route tips, best season, activities and Skardu travel advice. Explore.`,
     path: destination.canonicalPath ?? `/destinations/${destination.slug}`,
     image: destination.image,
     imageAlt: destination.imageAlt ?? `${destination.name} destination guide in Skardu Gilgit-Baltistan Pakistan`,
@@ -50,13 +51,16 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
 }
 
 export default async function DestinationPage({ params }: DestinationPageProps) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const destination = getDestinationBySlug(slug);
 
   if (!destination) {
     notFound();
   }
 
+  const overview = slug === "katpana-desert-skardu" && (!locale || locale === "en")
+    ? "Katpana Desert is a cold desert near Skardu Airport, known for dunes, lake views and mountain backdrops. Plan your visit around daylight, changing weather and local road access."
+    : destination.overview;
   const relatedDestinations = getRelatedDestinations(destination, 3);
   const relatedTours = tourPackages
     .filter((tour) => tour.region.toLowerCase().includes(destination.region.toLowerCase().split(" ")[0]))
@@ -78,7 +82,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
     "@type": "TouristDestination",
     "@id": `${destinationUrl}#destination`,
     name: destination.name,
-    description: destination.overview,
+    description: overview,
     image: absoluteUrl(destination.image),
     url: destinationUrl,
     mainEntityOfPage: {
@@ -107,7 +111,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
               <span className="text-skardu-ash">{destination.region}</span>
             </div>
             <h1 className="mt-5 font-display text-5xl font-bold leading-none text-skardu-snow md:text-7xl">{destination.name}</h1>
-            <p className="mt-6 text-xl leading-9 text-skardu-ash">{destination.overview}</p>
+            <p className="mt-6 text-xl leading-9 text-skardu-ash">{overview}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <TrackedLink
                 href={whatsappUrl}
@@ -174,6 +178,8 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
                 <div className="mt-6 flex flex-col items-start gap-3 font-bold text-skardu-gold">
                   <Link href="/tours/katpana-desert-skardu-highlights-tour/" className="underline underline-offset-4">Katpana Desert and Skardu Highlights Tour</Link>
                   <Link href="/skardu-travel-guide/" className="underline underline-offset-4">Skardu travel guide</Link>
+                  <Link href="/blog/skardu-weather-month-by-month/" className="underline underline-offset-4">Skardu weather month by month</Link>
+                  <Link href="/tours/jeep-safari-skardu/" className="underline underline-offset-4">Skardu Jeep Safari Guide and 4x4 Tour</Link>
                   <a href="https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/katpana-desert" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Gilgit-Baltistan Tourism Department: Katpana Desert</a>
                 </div>
               </section>

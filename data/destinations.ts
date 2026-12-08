@@ -389,6 +389,7 @@ export const destinations: Destination[] = [
     lastUpdated: "May 2026",
     relatedLinks: [
       { label: "Skardu travel guide", href: "/skardu-travel-guide/" },
+      { label: "Katpana Desert", href: "/destinations/katpana-desert-skardu/" },
       {
         label: "things to do in Skardu in summer",
         href: "/blog/things-to-do-skardu-summer/",

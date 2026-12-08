@@ -32,3 +32,29 @@ test("real localized metadata keeps a translated page title and consistent brand
     assert.equal(metadata.twitter.title, metadata.title);
   }
 });
+
+const { default: BlogPage } = require("../app/(english)/blog/[slug]/page.tsx");
+const { getSeoPageBySlug } = require("../data/seo.ts");
+const { loadTranslation } = require("../lib/i18n/server-localization.tsx");
+
+test("English best-time guidance keeps seasonal access conditional without replacing localized source content", async () => {
+  const slug = "best-time-to-visit-skardu";
+  const english = await BlogPage({ params: Promise.resolve({ slug }) });
+  const localized = await BlogPage({ params: Promise.resolve({ slug, locale: "pt" }) });
+  assert.match(english.props.page.sections[0].body, /access still depends on road and weather conditions/);
+  assert.doesNotMatch(english.props.page.sections[2].body, /Skardu is safe/);
+  assert.deepEqual(localized.props.page.sections, getSeoPageBySlug(slug, "blog").sections);
+});
+
+test("Portuguese and Turkish Baltoro weather guidance translates guide decisions without inventing a patient", async () => {
+  const page = getSeoPageBySlug("baltoro-glacier", "trek");
+  const english = page.sections[2].body;
+  for (const [locale, wrong] of [["pt", "paciente"], ["tr", "hasta rehberi"]]) {
+    const translation = loadTranslation(locale, []);
+    const weather = translation.dictionary[english];
+    assert.ok(weather && !weather.toLowerCase().includes(wrong));
+    const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: ["treks", "baltoro-glacier"] }) });
+    assert.equal(metadata.description, translation.dictionary[page.metaDescription]);
+    assert.match(metadata.title, /\| Katpana Desert Tour$/);
+  }
+});

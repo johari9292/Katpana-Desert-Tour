@@ -15,7 +15,7 @@ async function collect() {
   const routes = innerRoutes().filter((route) => route.path !== "/hotels" && !route.path.startsWith("/hotels/"));
   const translation = { locale: "fr", paths: ["/", ...routes.map((route) => route.path)], dictionary };
   for (const route of routes) {
-    const props = { params: Promise.resolve({ slug: route.slug }) };
+    const props = { params: Promise.resolve({ slug: route.slug, locale: translation.locale }) };
     await translateServerTree(await route.module.default(props), translation, {});
     // Collect metadata for the same locale as the translated page. Some pages
     // intentionally provide different search snippets for English visitors.
