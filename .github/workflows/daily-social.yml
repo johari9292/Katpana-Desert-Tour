@@ -73,6 +73,7 @@ jobs:
           if-no-files-found: ignore
           path: |
             .supabase/reels/*/reel.mp4
+            .supabase/reels/*/reel-facebook.mp4
             .supabase/reels/*/post.jpg
             .supabase/reels/*/daily-post.json
             .supabase/reels/*/reel.json

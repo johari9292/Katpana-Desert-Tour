@@ -8,6 +8,44 @@ const path = require("node:path");
 const { selectMedia } = require("./social-media.cjs");
 const { recordedMusic } = require("./social-recorded-music.cjs");
 const { hostOriginalVideo } = require("./social-hosting.cjs");
+const { REQUEST_LIMIT, requestBytes, fitDailyMedia } = require("./social-request-budget.cjs");
+
+test("Make request budget includes the complete scenario and compresses only when necessary", () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "katpana-budget-"));
+  try {
+    const file = path.join(directory, "reel.mp4");
+    const gate = { name: "Only fresh content for today in Pakistan", conditions: [[]] };
+    const blueprint = { name: "Scenario with existing metadata", metadata: { description: "x".repeat(100000) }, flow: [
+      { id: 1, module: "util:SetVariables", mapper: { variables: [] } },
+      { id: 3, module: "facebook-pages:CreatePostWithPhotos", mapper: {}, filter: gate },
+      { id: 5, module: "facebook-pages:uploadAReel", mapper: { uploadMethod: "data", data: "old" }, filter: gate },
+      { id: 8, module: "instagram-business:CreateAReelPost", mapper: { video_url: "{{1.instagram_video_url}}" } },
+    ] };
+    const variables = [{ name: "photo_base64", value: "a".repeat(180000) }, { name: "caption", value: 'quotes " and \\ characters' }];
+    const options = { blueprint, version: 12, variables, videoFile: file, seconds: 12, ffmpeg: "ffmpeg", title: "Test", description: "Credits" };
+    fs.writeFileSync(file, Buffer.alloc(1000));
+    const small = fitDailyMedia({ ...options, run: () => { throw new Error("unnecessary transcode"); } });
+    assert.equal(small.compressed, false);
+    assert.equal(small.requestBytes, requestBytes(small.blueprint, 12));
+
+    fs.writeFileSync(file, Buffer.alloc(700000));
+    let calls = 0;
+    const fitted = fitDailyMedia({ ...options, run: (_command, args) => {
+      calls++;
+      fs.writeFileSync(args.at(-1), Buffer.alloc(calls === 1 ? 600000 : 350000));
+      return { status: 0 };
+    } });
+    assert.equal(calls, 2);
+    assert.equal(fitted.compressed, true);
+    assert.equal(fitted.videoBytes, 350000);
+    assert.ok(fitted.requestBytes <= REQUEST_LIMIT);
+    assert.equal(fitted.requestBytes, requestBytes(fitted.blueprint, 12));
+    assert.equal(fs.statSync(file).size, 700000);
+    assert.equal(blueprint.flow[2].mapper.data, "old");
+    assert.throws(() => fitDailyMedia({ ...options, variables: [{ name: "photo_base64", value: "x".repeat(REQUEST_LIMIT) }] }), /scenario and photo/);
+    assert.throws(() => fitDailyMedia({ ...options, run: () => ({ status: 1 }) }), /Could not compress/);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
 
 test("Instagram hosting uploads once and verifies the public video without credentials", async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "katpana-host-"));

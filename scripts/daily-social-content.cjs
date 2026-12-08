@@ -2,7 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
-const { createMakeClient, dailyModules, updateDailyMedia } = require("./make-rest.cjs");
+const { createMakeClient, dailyModules } = require("./make-rest.cjs");
+const { fitDailyMedia } = require("./social-request-budget.cjs");
 const { pakistanDate, checkedDate } = require("./reel-topic.cjs");
 const { render } = require("./create-topic-reel.cjs");
 const { selectDailyPhotos, creditsFor } = require("./social-photos.cjs");
@@ -142,9 +143,7 @@ async function prepare(date, dryRun = false) {
   const ffmpeg = process.env.FFMPEG_PATH || (process.platform === "win32" ? path.resolve(".supabase/package/ffmpeg.exe") : "ffmpeg");
   const photo = path.join(directory, "post.jpg");
   const video = fs.readFileSync(reel.video);
-  // Leave room for base64 expansion, captions, provenance and Make's config envelope.
-  const photoBudget = Math.min(180000, Math.floor((900000 - Math.ceil(video.length / 3) * 4) * 0.75));
-  if (photoBudget < 20000) throw new Error("Reel leaves insufficient room for the daily photo in Make.");
+  const photoBudget = 180000;
   for (const [size, quality] of [[1080, 8], [1080, 14], [1080, 22], [1080, 31], [720, 31]]) {
     const frame = spawnSync(ffmpeg, ["-y", "-hide_banner", "-loglevel", "error", "-i", photos[0].path, "-frames:v", "1", "-vf", `scale=${size}:${size}:force_original_aspect_ratio=increase,crop=${size}:${size}`, "-q:v", String(quality), photo], { stdio: "inherit" });
     if (frame.error || frame.status !== 0) throw new Error("Could not render the day's square photo.");
@@ -177,20 +176,14 @@ async function prepare(date, dryRun = false) {
     { name: "source_kind", value: candidate.kind }, { name: "media_hash", value: mediaHash },
     { name: "publish_enabled", value: true },
   ];
-  const blueprint = updateDailyMedia(snapshot.blueprint, {
-    variables,
-    data: `{{toBinary("${video.toString("base64")}"; "base64")}}`,
-    title: copy.topic,
-    description: reel.caption,
-  });
-  if (Buffer.byteLength(JSON.stringify({ blueprint: JSON.stringify(blueprint), baseVersion: snapshot.version })) > 950000)
-    throw new Error("Generated media exceeds the Make request budget.");
+  const fitted = fitDailyMedia({ blueprint: snapshot.blueprint, version: snapshot.version, variables,
+    videoFile: reel.video, seconds: reel.seconds, ffmpeg, title: copy.topic, description: reel.caption });
   if (!dryRun) {
-    await make.save({ blueprint, version: snapshot.version });
+    await make.save({ blueprint: fitted.blueprint, version: snapshot.version });
     history.push({ date, topic: copy.topic, caption: copy.caption, reelCaption: copy.reelCaption, sourceUrl: candidate.url, sourceTitle: candidate.title, sourceKind: candidate.kind, destination: copy.destination, angle: copy.angle, mediaHash, photos, media: { videos: media.video?.id, music: media.music?.id } });
     fs.writeFileSync(HISTORY, JSON.stringify(history.slice(-90), null, 2));
   }
-  return { date, topic: copy.topic, caption: copy.caption, reelCaption: copy.reelCaption, hashtags: copy.hashtags, sourceKind: candidate.kind, seconds: reel.seconds, mediaHash, instagramVideoHosted: !!instagramVideoUrl, dryRun, scheduledAt: `${date}T09:00:00+05:00` };
+  return { date, topic: copy.topic, caption: copy.caption, reelCaption: copy.reelCaption, hashtags: copy.hashtags, sourceKind: candidate.kind, seconds: reel.seconds, mediaHash, makeRequestBytes: fitted.requestBytes, facebookVideoBytes: fitted.videoBytes, facebookVideoCompressed: fitted.compressed, instagramVideoHosted: !!instagramVideoUrl, dryRun, scheduledAt: `${date}T09:00:00+05:00` };
 }
 
 module.exports = { xmlText, parseFeed, sourceKey, freshCandidates, nextDate, captionFor, validateCopy, evergreenCandidates, prepare };

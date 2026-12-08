@@ -139,6 +139,13 @@ npm.cmd run social:test
 `SOCIAL_TARGET_DATE=YYYY-MM-DD` chooses a future 09:00 Pakistan slot; otherwise
 the next slot is selected. In GitHub, use **Run workflow → target_date**.
 Prepared MP4/JPEG/JSON files are retained as workflow artifacts for seven days.
+The worker measures the complete JSON request against its 950,000-byte Make
+budget. If the original Reel does not fit, it creates `reel-facebook.mp4` at
+a lower bitrate and retries within that budget; Instagram still uses the original
+`reel.mp4`. The job output reports the request and Facebook video sizes. If the
+scenario and photo leave too little room even after compression, reduce the size
+of the Make scenario before retrying. The limit is a conservative worker limit,
+not a claim about Make's maximum request size.
 Do not rerun publication directly to retry preparation: preparation does not
 publish immediately, and Make owns the publishing clock.
 
